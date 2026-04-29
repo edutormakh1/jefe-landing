@@ -11,32 +11,24 @@ const SLOT_HEIGHT = 48;
 
 const LOGO_H = 30;
 
+// Future logos kept for reference:
+// { type: "image", src: "/logos/starbucks.png", alt: "Starbucks", height: 68 },
+// { type: "image", src: "/logos/kfc.png", alt: "KFC" },
+// { type: "image", src: "/logos/wingstop.svg", alt: "Wingstop" },
+// { type: "image", src: "/logos/dunkin.png", alt: "Dunkin'" },
+// { type: "image", src: "/logos/chick-fil-a.svg", alt: "Chick-fil-A" },
+// { type: "image", src: "/logos/five-guys.svg", alt: "Five Guys" },
+// { type: "image", src: "/logos/popeyes.svg", alt: "Popeyes" },
+
+const SUBWAY: Brand = { type: "image", src: "/logos/subway.png", alt: "Subway", height: 68 };
+const DORADO: Brand = { type: "image", src: "/logos/dorado.png", alt: "Dorado", height: 50 };
+
 const SLOTS: Brand[][] = [
-  [
-    { type: "image", src: "/logos/starbucks.png", alt: "Starbucks", height: 68 },
-    { type: "image", src: "/logos/kfc.png", alt: "KFC" },
-    { type: "image", src: "/logos/wingstop.svg", alt: "Wingstop" },
-  ],
-  [
-    { type: "image", src: "/logos/subway.png", alt: "Subway", height: 68 },
-    { type: "image", src: "/logos/dunkin.png", alt: "Dunkin'" },
-    { type: "image", src: "/logos/chick-fil-a.svg", alt: "Chick-fil-A" },
-  ],
-  [
-    { type: "image", src: "/logos/five-guys.svg", alt: "Five Guys" },
-    { type: "image", src: "/logos/popeyes.svg", alt: "Popeyes" },
-    { type: "image", src: "/logos/starbucks.png", alt: "Starbucks", height: 68 },
-  ],
-  [
-    { type: "image", src: "/logos/chick-fil-a.svg", alt: "Chick-fil-A" },
-    { type: "image", src: "/logos/five-guys.svg", alt: "Five Guys" },
-    { type: "image", src: "/logos/kfc.png", alt: "KFC" },
-  ],
-  [
-    { type: "image", src: "/logos/wingstop.svg", alt: "Wingstop" },
-    { type: "image", src: "/logos/subway.png", alt: "Subway", height: 68 },
-    { type: "image", src: "/logos/popeyes.svg", alt: "Popeyes" },
-  ],
+  [DORADO, SUBWAY, DORADO],
+  [SUBWAY, DORADO, SUBWAY],
+  [DORADO, SUBWAY, DORADO],
+  [SUBWAY, DORADO, SUBWAY],
+  [DORADO, SUBWAY, DORADO],
 ];
 
 const BATCH_COUNT = SLOTS[0].length;
