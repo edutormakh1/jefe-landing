@@ -82,7 +82,7 @@ export function WhatsAppChatMock() {
       {/* WhatsApp header */}
       <div className="flex items-center gap-3 bg-[#202C33] px-4 py-3.5">
         <div className="relative h-9 w-9 flex-shrink-0 overflow-hidden rounded-full bg-jefe-green ring-2 ring-jefe-lime/30">
-          <span className="absolute inset-0 flex items-center justify-center font-display text-[15px] italic text-jefe-lime">
+          <span className="absolute inset-0 flex items-center justify-center font-display text-[15px] text-jefe-lime">
             J
           </span>
         </div>

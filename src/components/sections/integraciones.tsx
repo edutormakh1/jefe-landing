@@ -12,14 +12,14 @@ const integrations = [
 
 export function Integraciones() {
   return (
-    <section id="integraciones" className="relative section-y bg-surface">
+    <section id="integraciones" className="relative section-y bg-secondary">
       <div className="container-prose">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-terracotta">
+          <p className="text-[13px] font-semibold text-jefe-green">
             Integraciones nativas
           </p>
           <h2 className="mt-4 font-display text-[40px] leading-[1.05] tracking-[-0.025em] text-foreground sm:text-[52px]">
-            Conectado a las herramientas que <em className="italic text-foreground/55">ya</em> usás.
+            Conectado a las herramientas que <span className="text-foreground/55">ya</span> usás.
           </h2>
           <p className="mx-auto mt-5 max-w-lg text-pretty text-[15.5px] leading-relaxed text-foreground/65">
             Sincronizado con tu ERP, POS y métodos de pago. Tu catálogo en un solo lugar, sin doble carga ni inconsistencias.
@@ -27,7 +27,7 @@ export function Integraciones() {
         </div>
 
         <div className="mt-16">
-          <div className="rounded-3xl border border-warm-200 bg-card p-8 sm:p-12">
+          <div className="rounded-3xl border border-border bg-card p-8 sm:p-12">
             <div className="grid grid-cols-2 items-center justify-items-center gap-y-10 sm:grid-cols-4 lg:grid-cols-7 lg:gap-y-0">
               {integrations.map((i) => (
                 <div
@@ -49,16 +49,16 @@ export function Integraciones() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-[12.5px] text-foreground/55">
-            <span className="rounded-full border border-warm-200 bg-card px-3 py-1.5 font-mono">
+            <span className="rounded-full border border-border bg-card px-3 py-1.5 font-mono">
               REST · Webhooks
             </span>
-            <span className="rounded-full border border-warm-200 bg-card px-3 py-1.5 font-mono">
+            <span className="rounded-full border border-border bg-card px-3 py-1.5 font-mono">
               Sync en tiempo real
             </span>
-            <span className="rounded-full border border-warm-200 bg-card px-3 py-1.5 font-mono">
+            <span className="rounded-full border border-border bg-card px-3 py-1.5 font-mono">
               Cero doble carga
             </span>
-            <span className="rounded-full border border-warm-200 bg-card px-3 py-1.5 font-mono">
+            <span className="rounded-full border border-border bg-card px-3 py-1.5 font-mono">
               Conciliado al cierre
             </span>
           </div>

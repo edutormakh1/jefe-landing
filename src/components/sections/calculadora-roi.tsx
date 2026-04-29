@@ -22,17 +22,17 @@ export function CalculadoraROI() {
   const perdidoAnio = perdidoMes * 12;
 
   return (
-    <section id="calculadora" className="relative section-y bg-jefe-dark text-warm-50">
+    <section id="calculadora" className="relative section-y bg-jefe-dark text-white">
       <div className="container-prose">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-jefe-lime">
+            <p className="text-[13px] font-semibold text-jefe-lime">
               Calculadora
             </p>
-            <h2 className="mt-4 font-display text-[40px] leading-[1.05] tracking-[-0.025em] text-warm-50 sm:text-[56px]">
-              ¿Cuánta plata le estás <em className="italic text-warm-300">regalando</em> a las apps?
+            <h2 className="mt-4 font-display text-[40px] leading-[1.05] tracking-[-0.025em] text-white sm:text-[56px]">
+              ¿Cuánta plata le estás <span className="text-gray-300">regalando</span> a las apps?
             </h2>
-            <p className="mt-5 max-w-md text-pretty text-[15px] leading-relaxed text-warm-300">
+            <p className="mt-5 max-w-md text-pretty text-[15px] leading-relaxed text-gray-300">
               Movés los sliders y ves cuánto margen perdés. La cuenta sirve para Rappi, PedidosYa, Uber Eats. La realidad duele, pero se arregla.
             </p>
 
@@ -101,15 +101,15 @@ function RangeRow({
   return (
     <div>
       <div className="mb-3 flex items-baseline justify-between">
-        <label className="text-[12px] font-medium uppercase tracking-[0.16em] text-warm-300">
+        <label className="text-[13px] font-medium text-gray-300">
           {label}
         </label>
-        <span className="font-display text-[24px] tracking-tight text-warm-50">
+        <span className="font-display text-[24px] tracking-tight text-white">
           {display}
         </span>
       </div>
       <div className="relative">
-        <div className="absolute inset-y-1/2 left-0 right-0 -translate-y-1/2 h-1 rounded-full bg-warm-700" />
+        <div className="absolute inset-y-1/2 left-0 right-0 -translate-y-1/2 h-1 rounded-full bg-gray-700" />
         <div
           className="absolute inset-y-1/2 left-0 -translate-y-1/2 h-1 rounded-full bg-jefe-lime"
           style={{ width: `${pct}%` }}
@@ -131,9 +131,9 @@ function RangeRow({
           width: 18px;
           height: 18px;
           border-radius: 9999px;
-          background: oklch(0.96 0.012 80);
-          border: 2px solid oklch(0.88 0.17 128);
-          box-shadow: 0 0 0 6px oklch(0.88 0.17 128 / 0.18);
+          background: #FFFFFF;
+          border: 2px solid #AEE86F;
+          box-shadow: 0 0 0 6px rgba(174, 232, 111, 0.18);
           cursor: grab;
           transition: transform 120ms ease;
         }
@@ -142,8 +142,8 @@ function RangeRow({
           width: 18px;
           height: 18px;
           border-radius: 9999px;
-          background: oklch(0.96 0.012 80);
-          border: 2px solid oklch(0.88 0.17 128);
+          background: #FFFFFF;
+          border: 2px solid #AEE86F;
           cursor: grab;
         }
       `}</style>
@@ -161,17 +161,8 @@ function ResultCard({
   ventas: number;
 }) {
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-warm-700/40 bg-warm-900 p-7 sm:p-10">
-      <div
-        aria-hidden
-        className="absolute -right-20 -top-20 h-72 w-72 rounded-full opacity-30 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, oklch(0.55 0.21 28 / 0.6), transparent 70%)",
-        }}
-      />
-
-      <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-warm-400">
+    <div className="relative overflow-hidden rounded-3xl border border-gray-700/50 bg-gray-900 p-7 sm:p-10">
+      <p className="text-[13px] font-semibold text-gray-400">
         Estás dejando ir
       </p>
 
@@ -181,31 +172,31 @@ function ResultCard({
           format={formatARS}
           className="font-display text-[64px] leading-none tracking-[-0.03em] text-destructive sm:text-[88px]"
         />
-        <span className="text-[14px] text-warm-400">por mes</span>
+        <span className="text-[14px] text-gray-400">por mes</span>
       </div>
 
       <div className="mt-2 flex items-baseline gap-2">
         <AnimatedNumber
           value={perdidoAnio}
           format={formatARS}
-          className="font-display text-[26px] tracking-tight text-warm-200"
+          className="font-display text-[26px] tracking-tight text-gray-200"
         />
-        <span className="text-[12px] text-warm-400">por año · margen perdido</span>
+        <span className="text-[12px] text-gray-400">por año · margen perdido</span>
       </div>
 
-      <div className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-warm-700/40 bg-warm-700/20">
-        <div className="bg-warm-900 p-5">
-          <p className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-warm-400">
+      <div className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-gray-700/50 bg-gray-700/30">
+        <div className="bg-gray-900 p-5">
+          <p className="text-[12px] font-semibold text-gray-400">
             Ventas mensuales
           </p>
           <AnimatedNumber
             value={ventas}
             format={formatARS}
-            className="mt-2 block font-display text-[22px] tracking-tight text-warm-50"
+            className="mt-2 block font-display text-[22px] tracking-tight text-white"
           />
         </div>
-        <div className="bg-warm-900 p-5">
-          <p className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-warm-400">
+        <div className="bg-gray-900 p-5">
+          <p className="text-[12px] font-semibold text-gray-400">
             Recuperable con Jefe
           </p>
           <AnimatedNumber

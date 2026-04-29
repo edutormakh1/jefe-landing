@@ -44,11 +44,11 @@ export function MetricClaims() {
     <section className="relative section-y bg-background">
       <div className="container-prose">
         <div className="max-w-2xl">
-          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-terracotta">
+          <p className="text-[13px] font-semibold text-jefe-green">
             La diferencia
           </p>
           <h2 className="mt-4 font-display text-[40px] leading-[1.05] tracking-[-0.025em] text-foreground sm:text-[56px]">
-            Números <em className="italic text-foreground/60">que ningún</em>
+            Números <span className="text-foreground/60">que ningún</span>
             <br />
             partner de delivery te muestra.
           </h2>
@@ -89,7 +89,7 @@ function Metric({ metric, index }: { metric: Metric; index: number }) {
       initial={{ opacity: 0, y: 24 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.7, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-      className="border-l border-warm-200 pl-6"
+      className="border-l border-border pl-6"
     >
       <div className="flex items-baseline font-display tracking-[-0.04em] text-foreground">
         {metric.prefix && (

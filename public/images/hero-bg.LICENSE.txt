@@ -1,0 +1,12 @@
+hero-bg.jpg
+===========
+
+Source: Unsplash
+URL:    https://unsplash.com/photos/cooked-food-on-white-ceramic-plate-eeqbbemH9-c
+ID:     photo-1414235077428-338989a2e8c0
+License: Unsplash License (https://unsplash.com/license)
+Use: Commercial use permitted without attribution. Attribution still recommended as good practice.
+Downloaded: 2026-04-28
+Used in: src/components/sections/hero.tsx (full-bleed background)
+
+Replace this file with a brand-licensed photo when available.

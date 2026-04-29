@@ -33,7 +33,7 @@ const cols = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-jefe-dark text-warm-100">
+    <footer className="relative overflow-hidden bg-jefe-dark text-gray-200">
       <div className="container-prose pt-24 pb-12">
         <div className="grid grid-cols-2 gap-10 lg:grid-cols-12">
           <div className="col-span-2 lg:col-span-5">
@@ -44,18 +44,18 @@ export function Footer() {
               height={32}
               className="h-8 w-auto"
             />
-            <p className="mt-6 max-w-md text-pretty text-sm leading-relaxed text-warm-300">
+            <p className="mt-6 max-w-md text-pretty text-sm leading-relaxed text-gray-300">
               Tu canal de delivery por WhatsApp, automático, integrado a tu cocina y sin comisiones.
               Para restaurantes que no quieren depender de las apps.
             </p>
-            <p className="mt-8 text-xs text-warm-400">
+            <p className="mt-8 text-xs text-gray-400">
               Hecho con orgullo en Argentina.
             </p>
           </div>
 
           {cols.map((col) => (
             <div key={col.title} className="lg:col-span-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-warm-400">
+              <p className="text-[13px] font-semibold text-jefe-lime">
                 {col.title}
               </p>
               <ul className="mt-5 space-y-3">
@@ -63,7 +63,7 @@ export function Footer() {
                   <li key={l.label}>
                     <Link
                       href={l.href}
-                      className="text-sm text-warm-200 transition-colors hover:text-warm-50"
+                      className="text-sm text-gray-300 transition-colors hover:text-white"
                     >
                       {l.label}
                     </Link>
@@ -76,22 +76,19 @@ export function Footer() {
           <div className="col-span-2 lg:col-span-1" />
         </div>
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-warm-700/50 pt-6 text-xs text-warm-400 sm:flex-row sm:items-center">
+        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-gray-700/60 pt-6 text-xs text-gray-400 sm:flex-row sm:items-center">
           <p>&copy; {new Date().getFullYear()} Jefe. Todos los derechos reservados.</p>
           <div className="flex items-center gap-6">
-            <Link href="#" className="hover:text-warm-100">Privacidad</Link>
-            <Link href="#" className="hover:text-warm-100">Términos</Link>
-            <Link href="#" className="hover:text-warm-100">Cookies</Link>
+            <Link href="#" className="hover:text-white">Privacidad</Link>
+            <Link href="#" className="hover:text-white">Términos</Link>
+            <Link href="#" className="hover:text-white">Cookies</Link>
           </div>
         </div>
       </div>
 
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent, oklch(0.88 0.17 128 / 0.4), transparent)",
-        }}
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-jefe-lime/30"
       />
     </footer>
   );
