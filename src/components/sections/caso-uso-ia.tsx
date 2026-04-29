@@ -6,10 +6,10 @@ export function CasoUsoIA() {
     <SplitSection
       id="producto"
       eyebrow="Agente IA · WhatsApp"
-      eyebrowColor="terracotta"
+      eyebrowColor="green"
       title={
         <>
-          Un mozo digital que <em className="italic text-foreground/55">nunca</em>{" "}
+          Un mozo digital que <span className="text-foreground/55">nunca</span>{" "}
           duerme y habla como vos.
         </>
       }
@@ -39,8 +39,8 @@ export function CasoUsoIA() {
 
 function AgentDemoCard() {
   return (
-    <div className="relative rounded-3xl border border-warm-200 bg-card p-2 shadow-[0_30px_80px_-30px_rgba(31,31,31,0.18)]">
-      <div className="rounded-2xl bg-warm-50 p-7 sm:p-9">
+    <div className="relative rounded-3xl border border-border bg-card p-2 shadow-[0_30px_80px_-30px_rgba(31,31,31,0.18)]">
+      <div className="rounded-2xl bg-gray-50 p-7 sm:p-9">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-jefe-green text-jefe-lime">
@@ -55,7 +55,7 @@ function AgentDemoCard() {
               </p>
             </div>
           </div>
-          <div className="rounded-full border border-warm-200 bg-background px-2.5 py-1 text-[10.5px] font-medium text-foreground/55">
+          <div className="rounded-full border border-border bg-background px-2.5 py-1 text-[11px] font-medium text-foreground/60">
             ES · neutro · cálido
           </div>
         </div>
@@ -74,7 +74,7 @@ function AgentDemoCard() {
           </DemoBubble>
         </div>
 
-        <div className="mt-9 grid grid-cols-3 gap-3 border-t border-warm-200/80 pt-7">
+        <div className="mt-9 grid grid-cols-3 gap-3 border-t border-border pt-7">
           <Stat icon={<Zap size={13} />} value="0.4s" label="latencia" />
           <Stat icon={<Languages size={13} />} value="ES · PT · EN" label="idiomas" />
           <Stat icon={<Bot size={13} />} value="GPT-4 · Claude" label="motor" />
@@ -107,8 +107,8 @@ function DemoBubble({
       <div
         className={`max-w-[80%] rounded-2xl rounded-tl-sm px-3.5 py-2 text-[13px] ${
           tone === "muted"
-            ? "border border-dashed border-warm-300 bg-transparent text-foreground/55"
-            : "bg-card text-foreground border border-warm-200"
+            ? "border border-dashed border-border bg-transparent text-foreground/55"
+            : "bg-card text-foreground border border-border"
         }`}
       >
         {children}
@@ -128,9 +128,9 @@ function Stat({
 }) {
   return (
     <div>
-      <div className="flex items-center gap-1.5 text-foreground/45">
+      <div className="flex items-center gap-1.5 text-foreground/55">
         {icon}
-        <span className="text-[10px] uppercase tracking-[0.18em]">{label}</span>
+        <span className="text-[11px] font-medium tracking-tight">{label}</span>
       </div>
       <p className="mt-1.5 font-display text-[20px] tracking-tight text-foreground">
         {value}

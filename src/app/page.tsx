@@ -1,7 +1,6 @@
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Hero } from "@/components/sections/hero";
-import { LogoCloud } from "@/components/sections/logo-cloud";
 import { MetricClaims } from "@/components/sections/metric-claims";
 import { CasoUsoIA } from "@/components/sections/caso-uso-ia";
 import { CasoUsoStorefront } from "@/components/sections/caso-uso-storefront";
@@ -16,11 +15,10 @@ export default function HomePage() {
   return (
     <>
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 pt-14">
         <Hero />
-        <LogoCloud />
-        <MetricClaims />
         <CasoUsoIA />
+        <MetricClaims />
         <CasoUsoStorefront />
         <CasoUsoBackoffice />
         <CasoUsoCadenas />

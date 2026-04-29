@@ -2,9 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 const navLinks = [
   { label: "Producto", href: "#producto" },
@@ -13,28 +12,45 @@ const navLinks = [
   { label: "Calculadora", href: "#calculadora" },
 ];
 
+function smoothScroll(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
+  e.preventDefault();
+  const id = href.replace("#", "");
+  const el = document.getElementById(id);
+  if (!el) return;
+
+  const rect = el.getBoundingClientRect();
+  const targetY = window.scrollY + rect.top + rect.height / 2 - window.innerHeight / 2;
+  const startY = window.scrollY;
+  const distance = targetY - startY;
+  const duration = Math.min(Math.max(Math.abs(distance) * 1.5, 2000), 5000);
+  let startTime: number | null = null;
+
+  function ease(t: number) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function step(timestamp: number) {
+    if (!startTime) startTime = timestamp;
+    const elapsed = timestamp - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    window.scrollTo(0, startY + distance * ease(progress));
+    if (progress < 1) requestAnimationFrame(step);
+  }
+
+  requestAnimationFrame(step);
+  history.pushState(null, "", href);
+}
+
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 24);
-    handler();
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
-
   return (
-    <nav
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-500",
-        scrolled
-          ? "border-b border-warm-200/60 bg-background/70 backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent"
-      )}
-    >
-      <div className="container-prose flex h-16 items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 transition-opacity hover:opacity-80">
+    <nav className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/85 backdrop-blur-xl">
+      <div className="flex h-14 items-center px-4 sm:px-6 lg:px-8">
+        <Link
+          href="/"
+          className="flex items-center transition-opacity hover:opacity-80"
+        >
           <Image
             src="/images/jefe-logo-dark.svg"
             alt="Jefe"
@@ -45,11 +61,12 @@ export function Navbar() {
           />
         </Link>
 
-        <div className="hidden items-center gap-9 md:flex">
+        <div className="hidden flex-1 items-center justify-center gap-9 md:flex">
           {navLinks.map((l) => (
             <a
               key={l.href}
               href={l.href}
+              onClick={(e) => smoothScroll(e, l.href)}
               className="text-[13px] font-medium text-foreground/70 transition-colors hover:text-foreground"
             >
               {l.label}
@@ -57,24 +74,16 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className="hidden items-center gap-3 md:flex">
-          <a
-            href="#contacto"
-            className="text-[13px] font-medium text-foreground/70 transition-colors hover:text-foreground"
-          >
-            Iniciar sesión
-          </a>
-          <a
-            href="#waitlist"
-            className="rounded-full bg-foreground px-4 py-2 text-[13px] font-medium text-background transition-all hover:bg-foreground/90 hover:shadow-lg hover:shadow-foreground/10"
-          >
-            Pedí demo
-          </a>
-        </div>
+        <a
+          href="#waitlist"
+          className="ml-auto hidden rounded-full bg-jefe-green px-4 py-2 text-[13px] font-medium text-white transition-all hover:bg-jefe-green/90 hover:shadow-lg hover:shadow-jefe-green/15 md:inline-flex"
+        >
+          Pedí demo
+        </a>
 
         <button
           onClick={() => setOpen(!open)}
-          className="md:hidden text-foreground"
+          className="ml-auto text-foreground md:hidden"
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
         >
           {open ? <X size={22} /> : <Menu size={22} />}
@@ -82,7 +91,7 @@ export function Navbar() {
       </div>
 
       {open && (
-        <div className="border-t border-warm-200 bg-background md:hidden">
+        <div className="border-t border-border bg-background md:hidden">
           <div className="container-prose flex flex-col gap-4 py-6">
             {navLinks.map((l) => (
               <a
@@ -97,7 +106,7 @@ export function Navbar() {
             <a
               href="#waitlist"
               onClick={() => setOpen(false)}
-              className="mt-2 rounded-full bg-foreground px-4 py-2.5 text-center text-sm font-medium text-background"
+              className="mt-2 rounded-full bg-jefe-green px-4 py-2.5 text-center text-sm font-medium text-white"
             >
               Pedí demo
             </a>

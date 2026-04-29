@@ -4,11 +4,11 @@ export function CasoUsoCadenas() {
   return (
     <SplitSection
       eyebrow="Multi-sucursal"
-      eyebrowColor="terracotta"
+      eyebrowColor="green"
       reverse
       title={
         <>
-          Para una sucursal o veinte. <em className="italic text-foreground/55">Mismo</em> control.
+          Para una sucursal o veinte. <span className="text-foreground/55">Mismo</span> control.
         </>
       }
       description="Catálogo y promos centralizados, disponibilidad por sucursal, métricas consolidadas y permisos granulares por equipo. Cuando crecés, no rompés nada."
@@ -48,21 +48,21 @@ function MultiBranchMockup() {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl border border-warm-200 bg-card p-6 shadow-[0_30px_80px_-30px_rgba(31,31,31,0.18)]">
+      <div className="rounded-2xl border border-border bg-card p-6 shadow-[0_30px_80px_-30px_rgba(31,31,31,0.18)]">
         <div className="flex items-baseline justify-between">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-foreground/45">
+            <p className="text-[12px] font-semibold text-jefe-green">
               Brava · Marzo
             </p>
             <p className="mt-1 font-display text-[28px] tracking-tight text-foreground">
               $7.34M{" "}
-              <span className="text-[14px] font-sans font-normal text-emerald-700">
+              <span className="text-[14px] font-sans font-normal text-jefe-green">
                 +9.2% vs feb
               </span>
             </p>
           </div>
           <div className="text-right">
-            <p className="text-[11px] text-foreground/45">6 sucursales</p>
+            <p className="text-[11px] text-foreground/55">6 sucursales</p>
             <p className="mt-1 font-mono text-[13px] text-foreground">1.749 pedidos</p>
           </div>
         </div>
@@ -73,7 +73,7 @@ function MultiBranchMockup() {
               <div className="col-span-3 flex items-center gap-2">
                 <span
                   className={`inline-block h-1.5 w-1.5 rounded-full ${
-                    b.isBest ? "bg-terracotta" : "bg-warm-300"
+                    b.isBest ? "bg-jefe-green" : "bg-gray-300"
                   }`}
                 />
                 <span className="text-[12.5px] font-medium text-foreground">
@@ -81,12 +81,10 @@ function MultiBranchMockup() {
                 </span>
               </div>
               <div className="col-span-6">
-                <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-warm-100">
+                <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-gray-100">
                   <div
                     className={`absolute inset-y-0 left-0 rounded-full ${
-                      b.isBest
-                        ? "bg-terracotta"
-                        : "bg-foreground/35"
+                      b.isBest ? "bg-jefe-green" : "bg-foreground/35"
                     }`}
                     style={{ width: `${(b.orders / maxOrders) * 100}%` }}
                   />
@@ -99,7 +97,7 @@ function MultiBranchMockup() {
                 className={`col-span-1 text-right font-mono text-[11px] ${
                   b.growth.startsWith("-")
                     ? "text-destructive"
-                    : "text-emerald-700"
+                    : "text-jefe-green"
                 }`}
               >
                 {b.growth}
@@ -117,15 +115,15 @@ function MultiBranchMockup() {
         ].map((m) => (
           <div
             key={m.label}
-            className="rounded-xl border border-warm-200 bg-card p-4"
+            className="rounded-xl border border-border bg-card p-4"
           >
-            <p className="text-[10.5px] font-medium uppercase tracking-[0.16em] text-foreground/45">
+            <p className="text-[12px] font-semibold text-jefe-green">
               {m.label}
             </p>
             <p className="mt-2 font-display text-[22px] tracking-tight text-foreground">
               {m.value}
             </p>
-            <p className="mt-0.5 font-mono text-[10.5px] text-emerald-700">
+            <p className="mt-0.5 font-mono text-[11px] text-jefe-green">
               {m.trend}
             </p>
           </div>

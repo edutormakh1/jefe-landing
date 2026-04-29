@@ -33,11 +33,11 @@ export function Testimonios() {
     <section id="testimonios" className="relative section-y bg-background">
       <div className="container-prose">
         <div className="max-w-2xl">
-          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-terracotta">
+          <p className="text-[13px] font-semibold text-jefe-green">
             Casos reales
           </p>
           <h2 className="mt-4 font-display text-[40px] leading-[1.05] tracking-[-0.025em] text-foreground sm:text-[52px]">
-            <em className="italic text-foreground/55">Restaurantes</em> que ya<br />
+            <span className="text-foreground/55">Restaurantes</span> que ya<br />
             dejaron de pelear con las apps.
           </h2>
         </div>
@@ -46,24 +46,24 @@ export function Testimonios() {
           {testimonials.map((t) => (
             <article
               key={t.name}
-              className="group relative flex flex-col rounded-2xl border border-warm-200 bg-card p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(31,31,31,0.2)]"
+              className="group relative flex flex-col rounded-2xl border border-border bg-card p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(31,31,31,0.2)]"
             >
               <div className="flex items-baseline gap-2">
-                <span className="font-display text-[44px] leading-none tracking-tight text-terracotta">
+                <span className="font-display text-[44px] leading-none tracking-tight text-jefe-green">
                   {t.metric}
                 </span>
-                <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-foreground/45">
+                <span className="text-[12px] font-semibold text-foreground/55">
                   {t.metricLabel}
                 </span>
               </div>
 
               <blockquote className="mt-6 flex-1 text-[15px] leading-relaxed text-foreground">
-                <span aria-hidden className="font-display text-[24px] italic text-warm-300">&ldquo;</span>
+                <span aria-hidden className="font-display text-[24px] text-gray-300">&ldquo;</span>
                 {t.quote}
               </blockquote>
 
-              <footer className="mt-8 flex items-center gap-3 border-t border-warm-200 pt-5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-warm-100 font-display text-[14px] italic text-foreground/70">
+              <footer className="mt-8 flex items-center gap-3 border-t border-border pt-5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 font-display text-[14px] text-foreground/70">
                   {t.name[0]}
                 </div>
                 <div>
@@ -73,7 +73,7 @@ export function Testimonios() {
                   <p className="mt-0.5 text-[11.5px] text-foreground/55">
                     {t.role}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-foreground/40">
+                  <p className="mt-0.5 text-[11px] text-foreground/45">
                     {t.location}
                   </p>
                 </div>
@@ -82,7 +82,7 @@ export function Testimonios() {
           ))}
         </div>
 
-        <p className="mt-8 text-center text-[11px] text-foreground/40">
+        <p className="mt-8 text-center text-[11px] text-foreground/45">
           Métricas y casos a actualizar con clientes piloto en los próximos meses.
         </p>
       </div>

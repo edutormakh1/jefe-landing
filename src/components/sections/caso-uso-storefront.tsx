@@ -8,7 +8,7 @@ export function CasoUsoStorefront() {
       reverse
       title={
         <>
-          Tu propio canal. <em className="italic text-foreground/55">Sin</em> comisiones de delivery, sin algoritmo en contra.
+          Tu propio canal. <span className="text-foreground/55">Sin</span> comisiones de delivery, sin algoritmo en contra.
         </>
       }
       description="Una URL propia con tu marca, tu menú, tus zonas de envío. Tus clientes piden directo de vos, los datos son tuyos, los márgenes también."
@@ -38,15 +38,14 @@ export function CasoUsoStorefront() {
 function StorefrontMockup() {
   return (
     <div className="relative">
-      {/* Browser chrome */}
-      <div className="overflow-hidden rounded-2xl border border-warm-200 bg-card shadow-[0_30px_80px_-30px_rgba(31,31,31,0.2)]">
-        <div className="flex items-center gap-2 border-b border-warm-200 bg-warm-100 px-4 py-2.5">
+      <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_30px_80px_-30px_rgba(31,31,31,0.2)]">
+        <div className="flex items-center gap-2 border-b border-border bg-gray-100 px-4 py-2.5">
           <div className="flex gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-warm-300" />
-            <span className="h-2.5 w-2.5 rounded-full bg-warm-300" />
-            <span className="h-2.5 w-2.5 rounded-full bg-warm-300" />
+            <span className="h-2.5 w-2.5 rounded-full bg-gray-300" />
+            <span className="h-2.5 w-2.5 rounded-full bg-gray-300" />
+            <span className="h-2.5 w-2.5 rounded-full bg-gray-300" />
           </div>
-          <div className="ml-3 flex flex-1 items-center gap-1.5 rounded-md bg-card px-2.5 py-1 text-[11px] text-foreground/45">
+          <div className="ml-3 flex flex-1 items-center gap-1.5 rounded-md bg-card px-2.5 py-1 text-[11px] text-foreground/55">
             <svg width="9" height="11" viewBox="0 0 12 14" fill="none" aria-hidden>
               <rect x="2" y="6" width="8" height="6" rx="1" stroke="currentColor" />
               <path d="M4 6V4a2 2 0 014 0v2" stroke="currentColor" />
@@ -57,23 +56,20 @@ function StorefrontMockup() {
           </div>
         </div>
 
-        {/* Storefront content */}
-        <div className="bg-warm-50 px-6 pb-6 pt-7">
+        <div className="bg-gray-50 px-6 pb-6 pt-7">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-jefe-green font-display text-[15px] italic text-jefe-lime">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-jefe-green font-display text-[15px] text-jefe-lime">
                 B
               </div>
               <div>
-                <p className="font-display text-[18px] leading-none italic">
-                  Brava
-                </p>
-                <p className="mt-1 text-[10.5px] text-foreground/55">
+                <p className="font-display text-[18px] leading-none">Brava</p>
+                <p className="mt-1 text-[11px] text-foreground/55">
                   Palermo · abierto · 25-40 min
                 </p>
               </div>
             </div>
-            <div className="rounded-full border border-warm-300 bg-background px-3 py-1 text-[10.5px] font-medium text-foreground/65">
+            <div className="rounded-full border border-border bg-background px-3 py-1 text-[11px] font-medium text-foreground/65">
               Carrito (2) · $9.700
             </div>
           </div>
@@ -85,8 +81,8 @@ function StorefrontMockup() {
                   key={cat}
                   className={`rounded-full border px-3 py-1.5 text-center text-[11px] font-medium transition-colors ${
                     i === 0
-                      ? "border-foreground bg-foreground text-background"
-                      : "border-warm-200 bg-background text-foreground/60"
+                      ? "border-jefe-green bg-jefe-green text-white"
+                      : "border-border bg-background text-foreground/65"
                   }`}
                 >
                   {cat}
@@ -100,7 +96,7 @@ function StorefrontMockup() {
               title="Cheddar Brutal"
               tag="200g · doble cheddar"
               price="$6.900"
-              accent="terracotta"
+              accent="lime"
             />
             <ProductCard
               title="Smash Truffle"
@@ -124,15 +120,13 @@ function ProductCard({
   title: string;
   tag: string;
   price: string;
-  accent: "terracotta" | "green";
+  accent: "lime" | "green";
 }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-warm-200 bg-background">
+    <div className="overflow-hidden rounded-xl border border-border bg-background">
       <div
         className={`relative aspect-[4/3] ${
-          accent === "terracotta"
-            ? "bg-gradient-to-br from-terracotta-soft to-terracotta/40"
-            : "bg-gradient-to-br from-jefe-lime/30 to-jefe-green/40"
+          accent === "lime" ? "bg-jefe-lime/30" : "bg-jefe-green/15"
         }`}
       >
         <div className="absolute inset-0 grain opacity-30" />
@@ -144,12 +138,12 @@ function ProductCard({
         <p className="text-[12.5px] font-semibold leading-tight text-foreground">
           {title}
         </p>
-        <p className="mt-0.5 text-[10.5px] text-foreground/50">{tag}</p>
+        <p className="mt-0.5 text-[11px] text-foreground/55">{tag}</p>
         <div className="mt-2 flex items-center justify-between">
           <span className="font-mono text-[12px] font-medium text-foreground">
             {price}
           </span>
-          <span className="rounded-full bg-foreground text-[10px] font-medium text-background px-2.5 py-0.5">
+          <span className="rounded-full bg-jefe-green text-[11px] font-medium text-white px-2.5 py-0.5">
             +
           </span>
         </div>

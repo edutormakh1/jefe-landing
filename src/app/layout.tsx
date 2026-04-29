@@ -1,18 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Geist, Geist_Mono } from "next/font/google";
+import { Outfit, Inter_Tight, Geist_Mono, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
+import { SmoothScroll } from "@/components/layout/smooth-scroll";
 
-const serif = Instrument_Serif({
-  variable: "--font-serif",
+const display = Outfit({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
-const sans = Geist({
+const sans = Inter_Tight({
   variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -21,6 +22,15 @@ const mono = Geist_Mono({
   subsets: ["latin"],
   display: "swap",
 });
+
+const serif = Cormorant_Garamond({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
 
 const SITE_URL = "https://jefe.app";
 
@@ -76,7 +86,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAF7F2" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
     { media: "(prefers-color-scheme: dark)", color: "#1F1F1F" },
   ],
   width: "device-width",
@@ -89,10 +99,10 @@ export default function RootLayout({
   return (
     <html
       lang="es-AR"
-      className={`${serif.variable} ${sans.variable} ${mono.variable} h-full antialiased`}
+      className={`${display.variable} ${sans.variable} ${mono.variable} ${serif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-accent/25">
-        {children}
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );
