@@ -1,11 +1,11 @@
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Hero } from "@/components/sections/hero";
-import { MetricClaims } from "@/components/sections/metric-claims";
+
 import { CasoUsoIA } from "@/components/sections/caso-uso-ia";
 import { CasoUsoStorefront } from "@/components/sections/caso-uso-storefront";
 import { CasoUsoBackoffice } from "@/components/sections/caso-uso-backoffice";
-import { CasoUsoCadenas } from "@/components/sections/caso-uso-cadenas";
+
 import { Integraciones } from "@/components/sections/integraciones";
 import { Testimonios } from "@/components/sections/testimonios";
 import { CalculadoraROI } from "@/components/sections/calculadora-roi";
@@ -18,10 +18,10 @@ export default function HomePage() {
       <main className="flex-1 pt-14">
         <Hero />
         <CasoUsoIA />
-        <MetricClaims />
+
         <CasoUsoStorefront />
         <CasoUsoBackoffice />
-        <CasoUsoCadenas />
+
         <Integraciones />
         <Testimonios />
         <CalculadoraROI />

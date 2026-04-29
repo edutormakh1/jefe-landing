@@ -3,6 +3,7 @@ import { SplitSection } from "./split-section";
 export function CasoUsoBackoffice() {
   return (
     <SplitSection
+      id="como-funciona"
       eyebrow="Backoffice"
       eyebrowColor="lime"
       variant="dark"

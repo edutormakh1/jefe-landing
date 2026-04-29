@@ -9,13 +9,12 @@ export function CTAFinal() {
 
   return (
     <section
-      id="waitlist"
       className="relative isolate overflow-hidden bg-background section-y"
     >
       <div aria-hidden className="grain absolute inset-0 -z-10" />
 
       <div className="container-prose">
-        <div className="relative overflow-hidden rounded-[36px] border border-border bg-card px-7 py-16 shadow-[0_60px_120px_-40px_rgba(31,31,31,0.18)] sm:px-12 sm:py-20 lg:px-20 lg:py-24">
+        <div id="waitlist" className="relative overflow-hidden rounded-[36px] border border-border bg-card px-7 py-16 shadow-[0_60px_120px_-40px_rgba(31,31,31,0.18)] scroll-mt-[10vh] sm:px-12 sm:py-20 lg:px-20 lg:py-24">
           <div className="relative mx-auto max-w-3xl text-center">
             <p className="text-[13px] font-semibold text-jefe-green">
               Lista de espera abierta

@@ -1,5 +1,5 @@
-import { Bot, Zap, Languages } from "lucide-react";
 import { SplitSection } from "./split-section";
+import { WhatsAppDemo } from "./whatsapp-demo";
 
 export function CasoUsoIA() {
   return (
@@ -32,109 +32,7 @@ export function CasoUsoIA() {
         },
       ]}
       cta={{ label: "Ver cómo conversa el agente", href: "#hero" }}
-      media={<AgentDemoCard />}
+      media={<WhatsAppDemo />}
     />
-  );
-}
-
-function AgentDemoCard() {
-  return (
-    <div className="relative rounded-3xl border border-border bg-card p-2 shadow-[0_30px_80px_-30px_rgba(31,31,31,0.18)]">
-      <div className="rounded-2xl bg-gray-50 p-7 sm:p-9">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-jefe-green text-jefe-lime">
-              <Bot size={17} strokeWidth={1.8} />
-            </div>
-            <div>
-              <p className="text-[13px] font-semibold leading-none text-foreground">
-                Jefe IA
-              </p>
-              <p className="mt-1 inline-flex items-center gap-1 text-[10.5px] text-emerald-700">
-                <span className="h-1 w-1 rounded-full bg-emerald-500" /> activo · responde en 0.4s
-              </p>
-            </div>
-          </div>
-          <div className="rounded-full border border-border bg-background px-2.5 py-1 text-[11px] font-medium text-foreground/60">
-            ES · neutro · cálido
-          </div>
-        </div>
-
-        <div className="mt-7 space-y-3">
-          <DemoBubble side="user">
-            ¿Qué tienen sin TACC?
-          </DemoBubble>
-          <DemoBubble side="agent">
-            Tenemos 3 platos sin TACC esta semana 🌾 te los mando con foto.
-          </DemoBubble>
-          <DemoBubble side="agent" tone="muted">
-            <span className="font-mono text-[11px] tracking-tight">
-              menu.filter(item =&gt; item.tags.includes(&apos;sin-tacc&apos;))
-            </span>
-          </DemoBubble>
-        </div>
-
-        <div className="mt-9 grid grid-cols-3 gap-3 border-t border-border pt-7">
-          <Stat icon={<Zap size={13} />} value="0.4s" label="latencia" />
-          <Stat icon={<Languages size={13} />} value="ES · PT · EN" label="idiomas" />
-          <Stat icon={<Bot size={13} />} value="GPT-4 · Claude" label="motor" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function DemoBubble({
-  side,
-  tone,
-  children,
-}: {
-  side: "user" | "agent";
-  tone?: "muted";
-  children: React.ReactNode;
-}) {
-  if (side === "user") {
-    return (
-      <div className="flex justify-end">
-        <div className="max-w-[78%] rounded-2xl rounded-tr-sm bg-foreground px-3.5 py-2 text-[13px] text-background">
-          {children}
-        </div>
-      </div>
-    );
-  }
-  return (
-    <div className="flex justify-start">
-      <div
-        className={`max-w-[80%] rounded-2xl rounded-tl-sm px-3.5 py-2 text-[13px] ${
-          tone === "muted"
-            ? "border border-dashed border-border bg-transparent text-foreground/55"
-            : "bg-card text-foreground border border-border"
-        }`}
-      >
-        {children}
-      </div>
-    </div>
-  );
-}
-
-function Stat({
-  icon,
-  value,
-  label,
-}: {
-  icon: React.ReactNode;
-  value: string;
-  label: string;
-}) {
-  return (
-    <div>
-      <div className="flex items-center gap-1.5 text-foreground/55">
-        {icon}
-        <span className="text-[11px] font-medium tracking-tight">{label}</span>
-      </div>
-      <p className="mt-1.5 font-display text-[20px] tracking-tight text-foreground">
-        {value}
-      </p>
-    </div>
   );
 }

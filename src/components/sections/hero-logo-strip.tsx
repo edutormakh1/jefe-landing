@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "motion/react";
 import { useEffect, useState, useCallback } from "react";
 
@@ -14,29 +13,29 @@ const LOGO_H = 30;
 
 const SLOTS: Brand[][] = [
   [
-    { type: "text", text: "Mostaza", alt: "Mostaza" },
+    { type: "image", src: "/logos/starbucks.png", alt: "Starbucks", height: 68 },
     { type: "image", src: "/logos/kfc.png", alt: "KFC" },
-    { type: "text", text: "Havanna", alt: "Havanna" },
+    { type: "image", src: "/logos/wingstop.svg", alt: "Wingstop" },
   ],
   [
-    { type: "text", text: "Grido", alt: "Grido" },
+    { type: "image", src: "/logos/subway.png", alt: "Subway", height: 68 },
     { type: "image", src: "/logos/dunkin.png", alt: "Dunkin'" },
-    { type: "text", text: "El Noble", alt: "El Noble" },
+    { type: "image", src: "/logos/chick-fil-a.svg", alt: "Chick-fil-A" },
   ],
   [
-    { type: "text", text: "Freddo", alt: "Freddo" },
-    { type: "image", src: "/logos/popeyes.svg", alt: "Popeyes", height: 20 },
-    { type: "text", text: "Café Martínez", alt: "Café Martínez" },
+    { type: "image", src: "/logos/five-guys.svg", alt: "Five Guys" },
+    { type: "image", src: "/logos/popeyes.svg", alt: "Popeyes" },
+    { type: "image", src: "/logos/starbucks.png", alt: "Starbucks", height: 68 },
   ],
   [
-    { type: "text", text: "Ugi's Pizza", alt: "Ugi's" },
-    { type: "text", text: "Kentucky", alt: "Kentucky" },
-    { type: "text", text: "La Continental", alt: "La Continental" },
+    { type: "image", src: "/logos/chick-fil-a.svg", alt: "Chick-fil-A" },
+    { type: "image", src: "/logos/five-guys.svg", alt: "Five Guys" },
+    { type: "image", src: "/logos/kfc.png", alt: "KFC" },
   ],
   [
-    { type: "text", text: "DORADO", alt: "Dorado" },
-    { type: "text", text: "Taco Bell", alt: "Taco Bell" },
-    { type: "text", text: "Pizza Hut", alt: "Pizza Hut" },
+    { type: "image", src: "/logos/wingstop.svg", alt: "Wingstop" },
+    { type: "image", src: "/logos/subway.png", alt: "Subway", height: 68 },
+    { type: "image", src: "/logos/popeyes.svg", alt: "Popeyes" },
   ],
 ];
 
@@ -45,30 +44,13 @@ const BATCH_COUNT = SLOTS[0].length;
 function BrandItem({ brand }: { brand: Brand }) {
   if (brand.type === "image") {
     const h = brand.height ?? LOGO_H;
-    const isSvg = brand.src.endsWith(".svg");
-
-    if (isSvg) {
-      /* eslint-disable @next/next/no-img-element */
-      return (
-        <img
-          src={brand.src}
-          alt={brand.alt}
-          style={{ height: h, width: "auto", maxWidth: 160 }}
-          className="brightness-0 invert opacity-90 object-contain"
-        />
-      );
-    }
-
+    /* eslint-disable @next/next/no-img-element */
     return (
-      <Image
+      <img
         src={brand.src}
         alt={brand.alt}
-        width={180}
-        height={h}
         style={{ height: h, width: "auto", maxWidth: 160 }}
-        className="brightness-0 invert object-contain opacity-90"
-        unoptimized
-        sizes="180px"
+        className="brightness-0 invert opacity-90 object-contain"
       />
     );
   }

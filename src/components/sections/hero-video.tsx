@@ -2,7 +2,7 @@
 
 import { useRef, useState, useCallback } from "react";
 
-const VIDEOS = ["/videos/hero.mp4", "/videos/hero-2.mp4"];
+const VIDEOS = ["/videos/hero.mp4", "/videos/hero-2.mp4", "/videos/hero-3.mp4"];
 
 export function HeroVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
