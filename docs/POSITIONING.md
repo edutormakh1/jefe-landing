@@ -63,12 +63,12 @@
 
 ## Riesgos del shift y mitigación
 
-| Riesgo | Mitigación |
-|---|---|
-| Parecer demasiado "corporate" y perder cercanía con independientes | Paleta cálida + fotografía de comida + copy del subtítulo aterrizado a "cualquier tamaño" |
-| Target ampliado diluye el mensaje | Hero foco en el qué (agente IA + canal propio sin comisiones); secciones siguientes muestran ambos segmentos en casos de uso separados |
-| Cambiar la paleta `jefe-green`/`jefe-lime` debilita identidad | Mantenerlas como acento institucional, complementar con paleta cálida en background |
-| Look "AI generated" / genérico | Granulado sutil sobre fondos planos, animaciones con curvas custom (`cubic-bezier(0.16, 1, 0.3, 1)`), composiciones asimétricas, copy específico con voz argentina |
+| Riesgo                                                             | Mitigación                                                                                                                                                         |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Parecer demasiado "corporate" y perder cercanía con independientes | Paleta cálida + fotografía de comida + copy del subtítulo aterrizado a "cualquier tamaño"                                                                          |
+| Target ampliado diluye el mensaje                                  | Hero foco en el qué (agente IA + canal propio sin comisiones); secciones siguientes muestran ambos segmentos en casos de uso separados                             |
+| Cambiar la paleta `jefe-green`/`jefe-lime` debilita identidad      | Mantenerlas como acento institucional, complementar con paleta cálida en background                                                                                |
+| Look "AI generated" / genérico                                     | Granulado sutil sobre fondos planos, animaciones con curvas custom (`cubic-bezier(0.16, 1, 0.3, 1)`), composiciones asimétricas, copy específico con voz argentina |
 
 ## Métricas de éxito (futuras)
 

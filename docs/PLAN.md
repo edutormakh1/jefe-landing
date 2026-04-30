@@ -11,6 +11,7 @@ Jefe es un SaaS multi-tenant de pedidos online + IA conversacional por WhatsApp 
 **Esta tarea**: construir una **landing de marketing nueva**, totalmente separada del producto, que reemplaza/complementa a la landing actual ("bilbao") con un nuevo positioning y estética.
 
 **Objetivos:**
+
 - Replicar la **arquitectura visual y jerarquía** de happyrobot.ai (referencia provista vía screenshot — hero con video full-bleed, titular serif elegante, mockup flotante, CTA pill, logo cloud) adaptada a food industry.
 - **Posicionamiento "pro pero accesible"**: visualmente serio para parecer creíble a cadenas medianas, pero accesible para restaurantes independientes.
 - **Diferencial protagónico**: el agente IA por WhatsApp tiene que ser el héroe del hero — mockup de chat animado flotando sobre b-roll de cocina/comida.
@@ -25,15 +26,16 @@ Jefe es un SaaS multi-tenant de pedidos online + IA conversacional por WhatsApp 
 
 **Discusión completa**:
 
-| Opción | Pros | Contras | Decisión |
-|---|---|---|---|
-| **Vite SPA actual (bilbao)** | Cero migración | SEO malo (CSR puro), Lighthouse mediocre, link previews rotos | ❌ Subóptimo para landing |
-| **Astro** | Lighthouse 95-100, JS mínimo, optimal para landings | Comunidad chica, menos templates, AI/Cursor lo soporta peor | ❌ Razón: usuario no maneja ningún framework, peso del ecosistema importa |
-| **Next.js 16** | Comunidad masiva, AI lo soporta excelente, templates abundantes, skill transferible | Lighthouse 90-95 vs 95-100 de Astro (gap marginal), App Router tiene curva | ✅ **Elegido** |
-| **Next + Vite plugin SSR (Vike)** | Mantiene Vite | Setup DIY complejo, comunidad chica | ❌ |
-| **Elysia** | Bun nativo, rápido | **Es framework backend HTTP, no para landings**. Herramienta equivocada | ❌ |
+| Opción                            | Pros                                                                                | Contras                                                                    | Decisión                                                                  |
+| --------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| **Vite SPA actual (bilbao)**      | Cero migración                                                                      | SEO malo (CSR puro), Lighthouse mediocre, link previews rotos              | ❌ Subóptimo para landing                                                 |
+| **Astro**                         | Lighthouse 95-100, JS mínimo, optimal para landings                                 | Comunidad chica, menos templates, AI/Cursor lo soporta peor                | ❌ Razón: usuario no maneja ningún framework, peso del ecosistema importa |
+| **Next.js 16**                    | Comunidad masiva, AI lo soporta excelente, templates abundantes, skill transferible | Lighthouse 90-95 vs 95-100 de Astro (gap marginal), App Router tiene curva | ✅ **Elegido**                                                            |
+| **Next + Vite plugin SSR (Vike)** | Mantiene Vite                                                                       | Setup DIY complejo, comunidad chica                                        | ❌                                                                        |
+| **Elysia**                        | Bun nativo, rápido                                                                  | **Es framework backend HTTP, no para landings**. Herramienta equivocada    | ❌                                                                        |
 
 **Razonamiento final**: Next gana por tres razones que en este contexto pesan más que la performance pura:
+
 1. **Material de aprendizaje 10x**: tutoriales, SO, blogs, videos.
 2. **AI/Cursor/Claude están entrenados con mucho más Next que Astro** → ayuda mejor cuando programás con AI.
 3. **Skill transferible**: Next es el framework dominante de React, vale para todo el ecosistema futuro.
@@ -43,6 +45,7 @@ El gap de performance (90-95 vs 95-100) es real pero marginal y no impacta conve
 ### 2.2 Package manager: pnpm — no Bun
 
 **Razones**:
+
 - **Consistencia con resto del producto**: el ecosistema Jefe ya usa pnpm. Romper la consistencia agrega carga cognitiva, dos lockfiles que mantener, dos sets de comandos.
 - **Bun como package manager no aporta valor diferencial para Next**: pnpm con cache global + hardlinks es velocísimo en práctica. Diferencia de install: segundos.
 - **Bun como runtime no aplica**: Next en Vercel corre sobre Node 24, no sobre Bun. El verdadero diferencial de Bun (runtime) no se usa.
@@ -66,6 +69,7 @@ El usuario explicitó: "que esté en algún lugar para que en el futuro yo pueda
 ### 2.5 Referencia visual: happyrobot.ai
 
 El usuario provee un screenshot del hero de happyrobot.ai como inspiración estructural. Lo que copiamos:
+
 - Estructura: navbar centrado, hero full-bleed con video/imagen de fondo, titular serif grande centrado, componente flotante a un costado, CTA pill, logo cloud pegado abajo.
 - Estética minimalista, mucho whitespace, tipografía editorial.
 
@@ -75,23 +79,23 @@ Lo que NO copiamos: copy, assets, paleta exacta. Adaptamos a food industry con p
 
 ## 3. Stack final
 
-| Capa | Tech | Versión objetivo |
-|---|---|---|
-| Framework | Next.js (App Router) | 16+ |
-| Runtime | Node.js | 24 LTS |
-| Package manager | **pnpm** | 9+ |
-| UI | React | 19 (incluido en Next 16) |
-| Styling | Tailwind CSS | 4 |
-| Component library | shadcn/ui | latest |
-| Animaciones | `motion` (sucesor de Framer Motion) | latest |
-| Iconos | `lucide-react` | latest |
-| Imágenes | `next/image` | nativo |
-| Tipografía | `next/font` (Google Fonts auto-self-hosted) | nativo |
-| Forms (waitlist) | Server Actions | nativo |
-| Lang | TypeScript strict | 5+ |
-| Hosting | Vercel | — |
-| Lint | ESLint (config Next default) + Prettier | — |
-| Tests | Vitest + Testing Library (a futuro, no en MVP) | — |
+| Capa              | Tech                                           | Versión objetivo         |
+| ----------------- | ---------------------------------------------- | ------------------------ |
+| Framework         | Next.js (App Router)                           | 16+                      |
+| Runtime           | Node.js                                        | 24 LTS                   |
+| Package manager   | **pnpm**                                       | 9+                       |
+| UI                | React                                          | 19 (incluido en Next 16) |
+| Styling           | Tailwind CSS                                   | 4                        |
+| Component library | shadcn/ui                                      | latest                   |
+| Animaciones       | `motion` (sucesor de Framer Motion)            | latest                   |
+| Iconos            | `lucide-react`                                 | latest                   |
+| Imágenes          | `next/image`                                   | nativo                   |
+| Tipografía        | `next/font` (Google Fonts auto-self-hosted)    | nativo                   |
+| Forms (waitlist)  | Server Actions                                 | nativo                   |
+| Lang              | TypeScript strict                              | 5+                       |
+| Hosting           | Vercel                                         | —                        |
+| Lint              | ESLint (config Next default) + Prettier        | —                        |
+| Tests             | Vitest + Testing Library (a futuro, no en MVP) | —                        |
 
 ---
 
@@ -156,30 +160,37 @@ Lo que NO copiamos: copy, assets, paleta exacta. Adaptamos a food industry con p
 ## 5. Pasos de bootstrap (cuando salgamos de plan mode)
 
 1. **Crear directorio padre si no existe**:
+
    ```bash
    mkdir -p ~/Desktop/proyectos
    ```
 
 2. **Crear el repo Next.js**:
+
    ```bash
    cd ~/Desktop/proyectos
    pnpm create next-app@latest jefe-landing
    ```
+
    Flags: TypeScript sí, ESLint sí, Tailwind sí, src/ sí, App Router sí, Turbopack sí, alias `@/*`.
 
 3. **Instalar shadcn/ui**:
+
    ```bash
    cd jefe-landing
    pnpm dlx shadcn@latest init
    ```
+
    Estilo Default, color base Neutral, CSS variables sí.
 
 4. **Agregar componentes shadcn iniciales**:
+
    ```bash
    pnpm dlx shadcn@latest add button input slider dialog
    ```
 
 5. **Instalar libs adicionales**:
+
    ```bash
    pnpm add motion lucide-react
    ```
@@ -192,11 +203,13 @@ Lo que NO copiamos: copy, assets, paleta exacta. Adaptamos a food industry con p
    - `src/lib/utils.ts` → tal cual.
 
 7. **Setup tipografías** en `src/app/layout.tsx`:
+
    ```ts
-   import { Instrument_Serif, Inter } from 'next/font/google'
-   const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', variable: '--font-serif' })
-   const sans = Inter({ subsets: ['latin'], variable: '--font-sans' })
+   import { Instrument_Serif, Inter } from "next/font/google";
+   const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-serif" });
+   const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
    ```
+
    (Mantener las fuentes de bilbao — Outfit + Inter Tight — como alternativa a evaluar; ver `docs/POSITIONING.md`.)
 
 8. **Configurar metadata SEO global** en `src/app/layout.tsx` (title, description, OG tags, Twitter cards, favicon).
@@ -204,6 +217,7 @@ Lo que NO copiamos: copy, assets, paleta exacta. Adaptamos a food industry con p
 9. **Crear los archivos `.md`** del repo (ver sección 6).
 
 10. **Inicializar git**:
+
     ```bash
     git init && git add -A && git commit -m "init: Next.js 16 + Tailwind + shadcn + docs"
     ```
@@ -225,6 +239,7 @@ Lo que NO copiamos: copy, assets, paleta exacta. Adaptamos a food industry con p
 Landing de marketing de Jefe — SaaS de pedidos online + IA conversacional por WhatsApp para restaurantes hispanohablantes.
 
 ## Stack
+
 - Next.js 16 (App Router) + React 19
 - Tailwind 4 + shadcn/ui
 - TypeScript strict
@@ -232,18 +247,22 @@ Landing de marketing de Jefe — SaaS de pedidos online + IA conversacional por 
 - Deploy: Vercel
 
 ## Setup
+
 pnpm install
-pnpm dev    # http://localhost:3000
+pnpm dev # http://localhost:3000
 
 ## Build
+
 pnpm build
 pnpm start
 
 ## Deploy
+
 Push a `main` → deploy automático a producción vía Vercel.
 PRs → preview deploys automáticos.
 
 ## Documentación
+
 - `docs/PLAN.md` — plan completo del proyecto, decisiones, razonamiento
 - `docs/BILBAO_LEGACY.md` — ideas core heredadas de la landing previa
 - `docs/POSITIONING.md` — positioning del producto, shift respecto a versión previa
@@ -251,12 +270,14 @@ PRs → preview deploys automáticos.
 - `CLAUDE.md` — convenciones para AI assistants
 
 ## Estructura
+
 src/
-  app/         # Routing App Router
-  components/  # UI components (sections, layout, ui)
-  lib/         # Utilities
+app/ # Routing App Router
+components/ # UI components (sections, layout, ui)
+lib/ # Utilities
 
 ## Producto separado
+
 Esta landing es **independiente** del monorepo del producto Jefe (storefront, dashboard, API NestJS). No comparte código ni base de datos. Solo linkea al storefront.
 ```
 
@@ -322,11 +343,11 @@ Copia de **este archivo** (sin la primera línea de "fuente de verdad" — adapt
 
 1. **"Las apps se quedan con el 30%"**
    - Pérdida directa: el restaurante paga comida + packaging + delivery; las apps se llevan el margen.
-   - Frase ancla: *"Vendés por $10.000 y te quedan $7.000."*
+   - Frase ancla: _"Vendés por $10.000 y te quedan $7.000."_
 
 2. **"Tu cliente pide de nuevo, pero a otro"**
    - Las apps muestran competencia primero. Sin pagar publicidad, el cliente recurrente se va.
-   - Punto crítico: *"ni siquiera tenés su teléfono."* (data ownership)
+   - Punto crítico: _"ni siquiera tenés su teléfono."_ (data ownership)
 
 3. **"Vender por tu cuenta es difícil y caro"**
    - Vender por WhatsApp manual implica empleado dedicado, errores, sin integración ERP.
@@ -335,6 +356,7 @@ Copia de **este archivo** (sin la primera línea de "fuente de verdad" — adapt
 ## Solución (estructura argumentativa preservar)
 
 Bento grid 4 cards:
+
 - **Tienda online + WhatsApp** (col-span-2): "tus clientes eligen del menú, cargan sus datos y el pedido llega directo a tu sistema ya confirmado. Sin chats infinitos."
 - **Agente AI en WhatsApp** (destacado en color acento): "asistente que habla como vos, toma pedidos y responde dudas las 24 horas."
 - **Base de Usuarios (CRM)**: "conocé quién te compra más y mandá cupones por WhatsApp a los que hace tiempo no piden."
@@ -371,13 +393,14 @@ Bento grid 4 cards:
 - **Maxirest** — ERP argentino
 - **Fudo** — POS/ERP food service argentino
 
-Mensaje: *"Se conecta con las herramientas que ya usás. Integraciones nativas a tu ERP, POS y Mercado Pago. Conciliado y sincronizado a tu catálogo, sin doble carga."*
+Mensaje: _"Se conecta con las herramientas que ya usás. Integraciones nativas a tu ERP, POS y Mercado Pago. Conciliado y sincronizado a tu catálogo, sin doble carga."_
 
 ## Testimonios (placeholders con métricas claras a preservar la estructura)
 
 Cada testimonio tiene: comercio, rol, quote, métrica destacada.
 
 Ejemplos en bilbao:
+
 1. La Parrilla de Juan (dueño) — métrica: "+40% pedidos por canal propio"
 2. Sushi Tokio (gerente operaciones) — métrica: "0 errores en pedidos"
 3. Café Central (fundadora) — métrica: "+25% facturación mensual"
@@ -393,17 +416,18 @@ Ejemplos en bilbao:
 - **Sin jerga tech**: no decir "IA conversacional" sino "agente que habla como vos".
 
 ## Paleta de marca bilbao
-
 ```
-jefe-green   #113933   ← Verde oscuro, color principal
-jefe-lime    #AEE86F   ← Verde lima, acento pop
-jefe-dark    #1F1F1F   ← Texto base
-jefe-gray-50  #FAFAFA
+
+jefe-green #113933 ← Verde oscuro, color principal
+jefe-lime #AEE86F ← Verde lima, acento pop
+jefe-dark #1F1F1F ← Texto base
+jefe-gray-50 #FAFAFA
 jefe-gray-100 #F5F5F5
 jefe-gray-200 #E5E5E5
 jefe-gray-300 #D4D4D4
 jefe-gray-400 #A3A3A3
 jefe-gray-500 #737373
+
 ```
 
 **Uso preservar**: el verde oscuro es el color de marca por default. El verde lima es el acento "pop". A evaluar en la nueva landing si se mantiene esta paleta o se ajusta para tono más cálido (food industry).
@@ -451,6 +475,7 @@ A preservar y expandir con `motion` para el chat mock animado y micro-interaccio
 **Antes (bilbao)**: foco exclusivo en restaurantes independientes pequeños.
 
 **Ahora**: doble target con jerarquía visual:
+
 - **Hero y secciones de autoridad** (logo cloud, métricas grandes) → tono "pro" para resonar con cadenas medianas.
 - **Casos de uso y testimonios** → mezcla de cadena + independiente para mostrar accesibilidad.
 - **Copy del hero**: ambicioso/operativo (apunta a cadenas) pero subtítulo aterriza en accesibilidad ("para tu carrito, tu food truck o tus 20 sucursales").
@@ -560,12 +585,14 @@ A preservar y expandir con `motion` para el chat mock animado y micro-interaccio
 ## 8. Paleta y tipografía propuestas (a validar)
 
 ### Paleta "pro pero cálida"
+
 - **Background principal**: off-white (#FAF7F2) en vez de blanco frío puro.
 - **Acento cálido (a elegir)**: terracota (#C75D3F), naranja oscuro (#D97706), verde oliva (#5A6B3D).
 - **Acento institucional Jefe**: mantener `jefe-green` (#113933) y `jefe-lime` (#AEE86F) como acentos secundarios.
 - **Tinta**: `jefe-dark` (#1F1F1F).
 
 ### Tipografía propuesta
+
 - **Titulares**: pareja serif (Instrument Serif / Fraunces / EB Garamond — probar las 3).
 - **Body**: Inter o Geist.
 - **Fallback si serif no encaja con el tono argentino**: Outfit + Inter Tight (heredados de bilbao).
@@ -577,6 +604,7 @@ A preservar y expandir con `motion` para el chat mock animado y micro-interaccio
 (Contenido movido a sección 8 anterior, va completo en `docs/VIDEO_PROMPTS.md`. Resumen:)
 
 ### Plataformas recomendadas (orden de calidad inicio 2026)
+
 1. **Veo 3 (Google)** — realismo SOTA, audio nativo
 2. **Sora 2 (OpenAI)** — escenas complejas, coherencia larga
 3. **Runway Gen-4** — control fino, image-to-video
@@ -584,6 +612,7 @@ A preservar y expandir con `motion` para el chat mock animado y micro-interaccio
 5. **Luma Dream Machine** — movimientos de cámara
 
 ### 8 prompts cinematográficos (resumen, completos en `docs/VIDEO_PROMPTS.md`)
+
 1. **VIDEO 1** (PRIORIDAD 1) — Hero: cocina abierta vista desde salón. Tracking + push-in, 8s.
 2. **VIDEO 2** (PRIORIDAD 1) — Comida humeando macro. Dolly-in, 8s.
 3. **VIDEO 3** (PRIORIDAD 2) — Chef emplatando overhead. Locked-off, 6s.
@@ -594,6 +623,7 @@ A preservar y expandir con `motion` para el chat mock animado y micro-interaccio
 8. **VIDEO 8** (PRIORIDAD 4) — Cliente disfrutando comida. Locked-off, 6s.
 
 ### Reglas universales de prompt
+
 - Modelo de cámara simulada (ARRI Alexa Mini LF / RED Komodo / Sony Venice 2)
 - Lente y apertura específicos
 - Iluminación nombrada (golden hour, tungsten practical, etc.)
@@ -602,6 +632,7 @@ A preservar y expandir con `motion` para el chat mock animado y micro-interaccio
 - Aspect ratio 16:9, duración 6-10s
 
 ### Tips iteración
+
 - Cara uncanny → "face out of focus / partially obscured"
 - Manos mal → "hands holding object out of frame"
 - Texto deformado → reforzar negative prompt
@@ -638,7 +669,20 @@ A preservar y expandir con `motion` para el chat mock animado y micro-interaccio
 
 ---
 
-## 12. Out of scope
+## 12. Infraestructura pendiente (no implementada, implementar cuando se justifique)
+
+| Item                                       | Cuándo implementar                                                      | Contexto                                                                                                                                                 |
+| ------------------------------------------ | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Husky + lint-staged** (pre-commit hooks) | Cuando empiecen a llegar PRs con formato roto o errores de lint         | Ejecuta `prettier --write` + `eslint --fix` automáticamente al commitear. 10 min de setup.                                                               |
+| **Commitlint / Conventional Commits**      | Cuando el equipo necesite changelogs automáticos o versionado semántico | Fuerza formato de commit messages (`feat:`, `fix:`, `chore:`). Hoy con 2 commits es overkill.                                                            |
+| **next-intl (i18n)**                       | Cuando se necesite un segundo locale (ej: inglés, portugués)            | El contenido ya está extraído en `src/lib/content/` — la migración es crear `messages/es-AR.json` + `messages/en.json` y conectar next-intl.             |
+| **Resolver dual smooth scroll**            | Ticket dedicado con QA                                                  | `navbar.tsx` tiene su propio RAF+easing scroll y `smooth-scroll.tsx` usa Lenis. Podrían conflictuar. Requiere testing funcional para decidir cuál queda. |
+| **Barrel exports**                         | Cuando el proyecto supere ~30 componentes                               | Hoy <30 componentes, los barrel files agregan indirección sin beneficio.                                                                                 |
+| **OG image real**                          | Antes de launch público                                                 | `layout.tsx` referencia `/og/default.png` que no existe. `public/og/` está creado como placeholder.                                                      |
+| **Backend del formulario CTA**             | Antes de launch público                                                 | El form de waitlist (`cta-final.tsx`) solo hace toggle de estado local. Necesita Server Action que persista el lead.                                     |
+| **Validación del form CTA**                | Junto con el backend del form                                           | Solo valida `.trim()`. Necesita validación de email y formato de WhatsApp.                                                                               |
+
+## 13. Out of scope
 
 - Producción de videos reales con dueños de restaurantes (depende de clientes piloto).
 - Logos cloud reales (placeholders hasta tener permiso de uso).

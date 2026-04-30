@@ -1,43 +1,17 @@
-const testimonials = [
-  {
-    name: "Mariano Cortés",
-    role: "Dueño · La Parrilla de Juan",
-    location: "Buenos Aires · 1 sucursal",
-    quote:
-      "Tres meses con Jefe y el 42% de los pedidos llegan por WhatsApp. Sin comisiones, con la data del cliente y sin cargar nada a mano.",
-    metric: "+42%",
-    metricLabel: "pedidos canal propio",
-  },
-  {
-    name: "Lucía Belén",
-    role: "Gerente Operaciones · Sushi Tokio",
-    location: "CABA · 4 sucursales",
-    quote:
-      "Sacamos al chico de WhatsApp. Ahora el agente toma todo, no se equivoca, y nos avisa si una sucursal se atrasa. Operativamente cambió todo.",
-    metric: "0",
-    metricLabel: "errores en pedidos",
-  },
-  {
-    name: "Sol Aguirre",
-    role: "Fundadora · Café Central",
-    location: "Mendoza · café",
-    quote:
-      "Con la base de clientes de Jefe le mando promos a los que hace 30 días no piden. Recuperé un 25% de facturación que estaba perdiendo.",
-    metric: "+25%",
-    metricLabel: "facturación mensual",
-  },
-];
+import type { TestimonialsContent, Testimonial } from "@/i18n/types";
+import { SECTION_IDS } from "@/lib/constants";
 
-export function Testimonios() {
+type Props = { content: TestimonialsContent; testimonials: readonly Testimonial[] };
+
+export function Testimonios({ content, testimonials }: Props) {
   return (
-    <section id="testimonios" className="relative section-y bg-background">
+    <section id={SECTION_IDS.testimonios} className="relative section-y bg-background">
       <div className="container-prose">
         <div className="max-w-2xl">
-          <p className="text-[13px] font-semibold text-jefe-green">
-            Casos reales
-          </p>
+          <p className="text-[13px] font-semibold text-jefe-green">{content.eyebrow}</p>
           <h2 className="mt-4 font-display text-[40px] leading-[1.05] tracking-[-0.025em] text-foreground sm:text-[52px]">
-            <span className="text-foreground/55">Restaurantes</span> que ya<br />
+            <span className="text-foreground/55">Restaurantes</span> que ya
+            <br />
             dejaron de pelear con las apps.
           </h2>
         </div>
@@ -58,7 +32,9 @@ export function Testimonios() {
               </div>
 
               <blockquote className="mt-6 flex-1 text-[15px] leading-relaxed text-foreground">
-                <span aria-hidden className="font-display text-[24px] text-gray-300">&ldquo;</span>
+                <span aria-hidden className="font-display text-[24px] text-gray-300">
+                  &ldquo;
+                </span>
                 {t.quote}
               </blockquote>
 
@@ -70,21 +46,15 @@ export function Testimonios() {
                   <p className="text-[13px] font-semibold leading-tight text-foreground">
                     {t.name}
                   </p>
-                  <p className="mt-0.5 text-[11.5px] text-foreground/55">
-                    {t.role}
-                  </p>
-                  <p className="mt-0.5 text-[11px] text-foreground/45">
-                    {t.location}
-                  </p>
+                  <p className="mt-0.5 text-[11.5px] text-foreground/55">{t.role}</p>
+                  <p className="mt-0.5 text-[11px] text-foreground/45">{t.location}</p>
                 </div>
               </footer>
             </article>
           ))}
         </div>
 
-        <p className="mt-8 text-center text-[11px] text-foreground/45">
-          Métricas y casos a actualizar con clientes piloto en los próximos meses.
-        </p>
+        <p className="mt-8 text-center text-[11px] text-foreground/45">{content.disclaimer}</p>
       </div>
     </section>
   );

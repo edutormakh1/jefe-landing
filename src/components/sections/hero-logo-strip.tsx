@@ -78,11 +78,7 @@ function LogoSlot({
     >
       <motion.div
         animate={{ y: -batchIndex * SLOT_HEIGHT }}
-        transition={
-          snapBack
-            ? { duration: 0 }
-            : { duration: 1.4, ease: [0.32, 0.72, 0, 1] }
-        }
+        transition={snapBack ? { duration: 0 } : { duration: 1.4, ease: [0.32, 0.72, 0, 1] }}
         className="flex w-full flex-col"
       >
         {allBrands.map((brand, i) => (
@@ -140,11 +136,7 @@ export function HeroLogoStrip() {
                   : "min-w-0 flex-1"
             }
           >
-            <LogoSlot
-              brands={brands}
-              batchIndex={batchIndex}
-              snapBack={snapBack}
-            />
+            <LogoSlot brands={brands} batchIndex={batchIndex} snapBack={snapBack} />
           </div>
         ))}
       </div>

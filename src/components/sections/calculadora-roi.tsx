@@ -2,66 +2,68 @@
 
 import { motion, useInView, useMotionValue, useTransform, animate } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import type { CalculatorContent, CalculatorConfig } from "@/i18n/types";
+import { SECTION_IDS } from "@/lib/constants";
 
-const formatARS = (n: number) =>
-  new Intl.NumberFormat("es-AR", {
-    style: "currency",
-    currency: "ARS",
-    maximumFractionDigits: 0,
-  }).format(n);
+type Props = { content: CalculatorContent; config: CalculatorConfig };
 
-const formatN = (n: number) => new Intl.NumberFormat("es-AR").format(n);
+export function CalculadoraROI({ content, config }: Props) {
+  const [pedidos, setPedidos] = useState<number>(config.defaults.pedidos);
+  const [ticket, setTicket] = useState<number>(config.defaults.ticket);
+  const [comision, setComision] = useState<number>(config.defaults.comision);
 
-export function CalculadoraROI() {
-  const [pedidos, setPedidos] = useState(1000);
-  const [ticket, setTicket] = useState(40000);
-  const [comision, setComision] = useState(30);
+  const formatARS = (n: number) =>
+    new Intl.NumberFormat(config.locale, {
+      style: "currency",
+      currency: config.currency,
+      maximumFractionDigits: 0,
+    }).format(n);
+
+  const formatN = (n: number) => new Intl.NumberFormat(config.locale).format(n);
 
   const ventas = pedidos * ticket;
   const perdidoMes = Math.round(ventas * (comision / 100));
   const perdidoAnio = perdidoMes * 12;
 
   return (
-    <section id="calculadora" className="relative section-y bg-jefe-dark text-white">
+    <section id={SECTION_IDS.calculadora} className="relative section-y bg-jefe-dark text-white">
       <div className="container-prose">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <p className="text-[13px] font-semibold text-jefe-lime">
-              Calculadora
-            </p>
+            <p className="text-[13px] font-semibold text-jefe-lime">{content.eyebrow}</p>
             <h2 className="mt-4 font-display text-[40px] leading-[1.05] tracking-[-0.025em] text-white sm:text-[56px]">
               ¿Cuánta plata le estás <span className="text-gray-300">regalando</span> a las apps?
             </h2>
             <p className="mt-5 max-w-md text-pretty text-[15px] leading-relaxed text-gray-300">
-              Movés los sliders y ves cuánto margen perdés. La cuenta sirve para Rappi, PedidosYa, Uber Eats. La realidad duele, pero se arregla.
+              {content.description}
             </p>
 
             <div className="mt-10 space-y-8">
               <RangeRow
-                label="Pedidos por mes"
+                label={content.sliders[0].label}
                 value={pedidos}
                 display={formatN(pedidos)}
-                min={100}
-                max={50000}
-                step={100}
+                min={config.sliders[0].min}
+                max={config.sliders[0].max}
+                step={config.sliders[0].step}
                 onChange={setPedidos}
               />
               <RangeRow
-                label="Ticket promedio"
+                label={content.sliders[1].label}
                 value={ticket}
                 display={formatARS(ticket)}
-                min={1000}
-                max={120000}
-                step={500}
+                min={config.sliders[1].min}
+                max={config.sliders[1].max}
+                step={config.sliders[1].step}
                 onChange={setTicket}
               />
               <RangeRow
-                label="Comisión de la app"
+                label={content.sliders[2].label}
                 value={comision}
                 display={`${comision}%`}
-                min={5}
-                max={50}
-                step={1}
+                min={config.sliders[2].min}
+                max={config.sliders[2].max}
+                step={config.sliders[2].step}
                 onChange={setComision}
               />
             </div>
@@ -72,6 +74,9 @@ export function CalculadoraROI() {
               perdidoMes={perdidoMes}
               perdidoAnio={perdidoAnio}
               ventas={ventas}
+              content={content}
+              recoveryRate={config.recoveryRate}
+              formatARS={formatARS}
             />
           </div>
         </div>
@@ -101,12 +106,8 @@ function RangeRow({
   return (
     <div>
       <div className="mb-3 flex items-baseline justify-between">
-        <label className="text-[13px] font-medium text-gray-300">
-          {label}
-        </label>
-        <span className="font-display text-[24px] tracking-tight text-white">
-          {display}
-        </span>
+        <label className="text-[13px] font-medium text-gray-300">{label}</label>
+        <span className="font-display text-[24px] tracking-tight text-white">{display}</span>
       </div>
       <div className="relative">
         <div className="absolute inset-y-1/2 left-0 right-0 -translate-y-1/2 h-1 rounded-full bg-gray-700" />
@@ -155,16 +156,20 @@ function ResultCard({
   perdidoMes,
   perdidoAnio,
   ventas,
+  content,
+  recoveryRate,
+  formatARS,
 }: {
   perdidoMes: number;
   perdidoAnio: number;
   ventas: number;
+  content: CalculatorContent;
+  recoveryRate: number;
+  formatARS: (n: number) => string;
 }) {
   return (
     <div className="relative overflow-hidden rounded-3xl border border-gray-700/50 bg-gray-900 p-7 sm:p-10">
-      <p className="text-[13px] font-semibold text-gray-400">
-        Estás dejando ir
-      </p>
+      <p className="text-[13px] font-semibold text-gray-400">{content.results.lossLabel}</p>
 
       <div className="mt-6 flex items-baseline gap-3">
         <AnimatedNumber
@@ -172,7 +177,7 @@ function ResultCard({
           format={formatARS}
           className="font-display text-[64px] leading-none tracking-[-0.03em] text-destructive sm:text-[88px]"
         />
-        <span className="text-[14px] text-gray-400">por mes</span>
+        <span className="text-[14px] text-gray-400">{content.results.perMonth}</span>
       </div>
 
       <div className="mt-2 flex items-baseline gap-2">
@@ -181,14 +186,12 @@ function ResultCard({
           format={formatARS}
           className="font-display text-[26px] tracking-tight text-gray-200"
         />
-        <span className="text-[12px] text-gray-400">por año · margen perdido</span>
+        <span className="text-[12px] text-gray-400">{content.results.perYear}</span>
       </div>
 
       <div className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-gray-700/50 bg-gray-700/30">
         <div className="bg-gray-900 p-5">
-          <p className="text-[12px] font-semibold text-gray-400">
-            Ventas mensuales
-          </p>
+          <p className="text-[12px] font-semibold text-gray-400">{content.results.salesLabel}</p>
           <AnimatedNumber
             value={ventas}
             format={formatARS}
@@ -197,10 +200,10 @@ function ResultCard({
         </div>
         <div className="bg-gray-900 p-5">
           <p className="text-[12px] font-semibold text-gray-400">
-            Recuperable con Jefe
+            {content.results.recoverableLabel}
           </p>
           <AnimatedNumber
-            value={Math.round(perdidoMes * 0.85)}
+            value={Math.round(perdidoMes * recoveryRate)}
             format={formatARS}
             className="mt-2 block font-display text-[22px] tracking-tight text-jefe-lime"
           />
@@ -208,10 +211,10 @@ function ResultCard({
       </div>
 
       <a
-        href="#waitlist"
+        href={content.cta.href}
         className="mt-8 inline-flex w-full items-center justify-center rounded-full bg-jefe-lime px-5 py-3.5 text-[14px] font-semibold text-jefe-dark transition-all hover:bg-jefe-lime/90 sm:w-auto"
       >
-        Quiero recuperar este margen
+        {content.cta.label}
       </a>
     </div>
   );
