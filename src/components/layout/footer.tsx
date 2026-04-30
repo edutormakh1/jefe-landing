@@ -1,37 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { FooterContent } from "@/i18n/types";
+import type { FooterColumn } from "@/types";
 
-const cols = [
-  {
-    title: "Producto",
-    links: [
-      { label: "Tienda online", href: "#producto" },
-      { label: "Agente IA", href: "#producto" },
-      { label: "Backoffice", href: "#producto" },
-      { label: "Integraciones", href: "#integraciones" },
-    ],
-  },
-  {
-    title: "Recursos",
-    links: [
-      { label: "Calculadora", href: "#calculadora" },
-      { label: "Casos de éxito", href: "#testimonios" },
-      { label: "Blog", href: "#" },
-      { label: "Centro de ayuda", href: "#" },
-    ],
-  },
-  {
-    title: "Compañía",
-    links: [
-      { label: "Sobre nosotros", href: "#" },
-      { label: "Trabajá con nosotros", href: "#" },
-      { label: "Contacto", href: "#contacto" },
-      { label: "Términos", href: "#" },
-    ],
-  },
-];
+type Props = { content: FooterContent; columns: readonly FooterColumn[] };
 
-export function Footer() {
+export function Footer({ content, columns }: Props) {
   return (
     <footer className="relative overflow-hidden bg-jefe-dark text-gray-200">
       <div className="container-prose pt-24 pb-12">
@@ -45,19 +19,14 @@ export function Footer() {
               className="h-8 w-auto"
             />
             <p className="mt-6 max-w-md text-pretty text-sm leading-relaxed text-gray-300">
-              Tu canal de delivery por WhatsApp, automático, integrado a tu cocina y sin comisiones.
-              Para restaurantes que no quieren depender de las apps.
+              {content.description}
             </p>
-            <p className="mt-8 text-xs text-gray-400">
-              Hecho con orgullo en Argentina.
-            </p>
+            <p className="mt-8 text-xs text-gray-400">{content.madeIn}</p>
           </div>
 
-          {cols.map((col) => (
+          {columns.map((col) => (
             <div key={col.title} className="lg:col-span-2">
-              <p className="text-[13px] font-semibold text-jefe-lime">
-                {col.title}
-              </p>
+              <p className="text-[13px] font-semibold text-jefe-lime">{col.title}</p>
               <ul className="mt-5 space-y-3">
                 {col.links.map((l) => (
                   <li key={l.label}>
@@ -77,11 +46,13 @@ export function Footer() {
         </div>
 
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-gray-700/60 pt-6 text-xs text-gray-400 sm:flex-row sm:items-center">
-          <p>&copy; {new Date().getFullYear()} Jefe. Todos los derechos reservados.</p>
+          <p>{content.copyright(new Date().getFullYear())}</p>
           <div className="flex items-center gap-6">
-            <Link href="#" className="hover:text-white">Privacidad</Link>
-            <Link href="#" className="hover:text-white">Términos</Link>
-            <Link href="#" className="hover:text-white">Cookies</Link>
+            {content.legalLinks.map((l) => (
+              <Link key={l.label} href={l.href} className="hover:text-white">
+                {l.label}
+              </Link>
+            ))}
           </div>
         </div>
       </div>

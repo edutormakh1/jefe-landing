@@ -2,55 +2,42 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { Menu, X } from "lucide-react";
+import type { NavContent } from "@/i18n/types";
+import { useLenisRef } from "@/components/layout/smooth-scroll";
 
-const navLinks = [
-  { label: "Producto", href: "#producto" },
-  { label: "Cómo funciona", href: "#como-funciona" },
-  { label: "Integraciones", href: "#integraciones" },
-  { label: "Calculadora", href: "#calculadora" },
-];
+const SCROLL_SPEED = 1200;
 
-function smoothScroll(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
-  e.preventDefault();
-  const id = href.replace("#", "");
-  const el = document.getElementById(id);
-  if (!el) return;
+type Props = { content: NavContent };
 
-  const rect = el.getBoundingClientRect();
-  const targetY = window.scrollY + rect.top + rect.height / 2 - window.innerHeight / 2;
-  const startY = window.scrollY;
-  const distance = targetY - startY;
-  const duration = Math.min(Math.max(Math.abs(distance) * 1.5, 2000), 5000);
-  let startTime: number | null = null;
-
-  function ease(t: number) {
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  }
-
-  function step(timestamp: number) {
-    if (!startTime) startTime = timestamp;
-    const elapsed = timestamp - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-    window.scrollTo(0, startY + distance * ease(progress));
-    if (progress < 1) requestAnimationFrame(step);
-  }
-
-  requestAnimationFrame(step);
-  history.pushState(null, "", href);
-}
-
-export function Navbar() {
+export function Navbar({ content }: Props) {
   const [open, setOpen] = useState(false);
+  const lenisRef = useLenisRef();
+
+  const handleScroll = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+      e.preventDefault();
+      const lenis = lenisRef?.current;
+      if (!lenis) return;
+
+      const id = href.replace("#", "");
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      const distance = Math.abs(el.getBoundingClientRect().top);
+      const duration = Math.min(Math.max(distance / SCROLL_SPEED, 0.4), 3);
+
+      lenis.scrollTo(el, { duration, easing: (t: number) => t });
+      history.pushState(null, "", href);
+    },
+    [lenisRef]
+  );
 
   return (
     <nav className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/85 backdrop-blur-xl">
       <div className="flex h-14 items-center px-4 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          className="flex items-center transition-opacity hover:opacity-80"
-        >
+        <Link href="/" className="flex items-center transition-opacity hover:opacity-80">
           <Image
             src="/images/jefe-logo-dark.svg"
             alt="Jefe"
@@ -62,11 +49,11 @@ export function Navbar() {
         </Link>
 
         <div className="hidden flex-1 items-center justify-center gap-9 md:flex">
-          {navLinks.map((l) => (
+          {content.links.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              onClick={(e) => smoothScroll(e, l.href)}
+              onClick={(e) => handleScroll(e, l.href)}
               className="text-[13px] font-medium text-foreground/70 transition-colors hover:text-foreground"
             >
               {l.label}
@@ -75,16 +62,17 @@ export function Navbar() {
         </div>
 
         <a
-          href="#waitlist"
+          href={content.cta.href}
+          onClick={(e) => handleScroll(e, content.cta.href)}
           className="ml-auto hidden rounded-full bg-jefe-green px-4 py-2 text-[13px] font-medium text-white transition-all hover:bg-jefe-green/90 hover:shadow-lg hover:shadow-jefe-green/15 md:inline-flex"
         >
-          Pedí demo
+          {content.cta.label}
         </a>
 
         <button
           onClick={() => setOpen(!open)}
           className="ml-auto text-foreground md:hidden"
-          aria-label={open ? "Cerrar menú" : "Abrir menú"}
+          aria-label={open ? content.mobileMenu.closeLabel : content.mobileMenu.openLabel}
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -93,22 +81,28 @@ export function Navbar() {
       {open && (
         <div className="border-t border-border bg-background md:hidden">
           <div className="container-prose flex flex-col gap-4 py-6">
-            {navLinks.map((l) => (
+            {content.links.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                onClick={() => setOpen(false)}
+                onClick={(e) => {
+                  setOpen(false);
+                  handleScroll(e, l.href);
+                }}
                 className="text-sm font-medium text-foreground/80"
               >
                 {l.label}
               </a>
             ))}
             <a
-              href="#waitlist"
-              onClick={() => setOpen(false)}
+              href={content.cta.href}
+              onClick={(e) => {
+                setOpen(false);
+                handleScroll(e, content.cta.href);
+              }}
               className="mt-2 rounded-full bg-jefe-green px-4 py-2.5 text-center text-sm font-medium text-white"
             >
-              Pedí demo
+              {content.cta.label}
             </a>
           </div>
         </div>

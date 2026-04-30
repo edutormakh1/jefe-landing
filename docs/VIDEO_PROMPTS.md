@@ -4,13 +4,13 @@
 
 ## Plataformas recomendadas (orden de calidad/realismo a inicio 2026)
 
-| Plataforma | Fortaleza | Uso recomendado |
-|---|---|---|
-| **Veo 3 (Google)** | Realismo fotográfico SOTA, audio nativo | Hero / b-roll cinematográfico de cocina y comida |
-| **Sora 2 (OpenAI)** | Escenas complejas, coherencia temporal larga | Tracking shots largos, escenas con varias personas |
-| **Runway Gen-4** | Control fino, image-to-video con referencia | Iteración a partir de un still de referencia |
-| **Kling 2.0** | Muy bueno con humanos/manos | Escenas con cocineros / clientes |
-| **Luma Dream Machine** | Movimientos de cámara cinematográficos | Drone shots, dollies, jib shots |
+| Plataforma             | Fortaleza                                    | Uso recomendado                                    |
+| ---------------------- | -------------------------------------------- | -------------------------------------------------- |
+| **Veo 3 (Google)**     | Realismo fotográfico SOTA, audio nativo      | Hero / b-roll cinematográfico de cocina y comida   |
+| **Sora 2 (OpenAI)**    | Escenas complejas, coherencia temporal larga | Tracking shots largos, escenas con varias personas |
+| **Runway Gen-4**       | Control fino, image-to-video con referencia  | Iteración a partir de un still de referencia       |
+| **Kling 2.0**          | Muy bueno con humanos/manos                  | Escenas con cocineros / clientes                   |
+| **Luma Dream Machine** | Movimientos de cámara cinematográficos       | Drone shots, dollies, jib shots                    |
 
 ## Reglas universales de prompt para realismo (incluir SIEMPRE)
 

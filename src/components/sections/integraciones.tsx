@@ -1,28 +1,20 @@
 import Image from "next/image";
+import type { IntegrationsContent, Integration } from "@/i18n/types";
+import { SECTION_IDS } from "@/lib/constants";
 
-const integrations = [
-  { name: "WhatsApp", src: "/integrations/whatsapp.webp", h: 36 },
-  { name: "Mercado Pago", src: "/integrations/mercadopago.png", h: 28 },
-  { name: "Rappi", src: "/integrations/rappi.png", h: 36 },
-  { name: "PedidosYa", src: "/integrations/peya.png", h: 36 },
-  { name: "Bistrosoft", src: "/integrations/bistrosoft.svg", h: 38 },
-  { name: "Maxirest", src: "/integrations/maxirest.jpeg", h: 36 },
-  { name: "Fudo", src: "/integrations/fudo.png", h: 26 },
-];
+type Props = { content: IntegrationsContent; integrations: readonly Integration[] };
 
-export function Integraciones() {
+export function Integraciones({ content, integrations }: Props) {
   return (
-    <section id="integraciones" className="relative section-y bg-secondary">
+    <section id={SECTION_IDS.integraciones} className="relative section-y bg-secondary">
       <div className="container-prose">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-[13px] font-semibold text-jefe-green">
-            Integraciones nativas
-          </p>
+          <p className="text-[13px] font-semibold text-jefe-green">{content.eyebrow}</p>
           <h2 className="mt-4 font-display text-[40px] leading-[1.05] tracking-[-0.025em] text-foreground sm:text-[52px]">
             Conectado a las herramientas que <span className="text-foreground/55">ya</span> usás.
           </h2>
           <p className="mx-auto mt-5 max-w-lg text-pretty text-[15.5px] leading-relaxed text-foreground/65">
-            Sincronizado con tu ERP, POS y métodos de pago. Tu catálogo en un solo lugar, sin doble carga ni inconsistencias.
+            {content.description}
           </p>
         </div>
 
@@ -49,18 +41,14 @@ export function Integraciones() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-[12.5px] text-foreground/55">
-            <span className="rounded-full border border-border bg-card px-3 py-1.5 font-mono">
-              REST · Webhooks
-            </span>
-            <span className="rounded-full border border-border bg-card px-3 py-1.5 font-mono">
-              Sync en tiempo real
-            </span>
-            <span className="rounded-full border border-border bg-card px-3 py-1.5 font-mono">
-              Cero doble carga
-            </span>
-            <span className="rounded-full border border-border bg-card px-3 py-1.5 font-mono">
-              Conciliado al cierre
-            </span>
+            {content.badges.map((badge) => (
+              <span
+                key={badge}
+                className="rounded-full border border-border bg-card px-3 py-1.5 font-mono"
+              >
+                {badge}
+              </span>
+            ))}
           </div>
         </div>
       </div>

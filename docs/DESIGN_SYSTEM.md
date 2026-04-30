@@ -15,38 +15,38 @@ Este documento traduce el design doc a los CSS tokens y Tailwind classes que efe
 
 ## 2. Paleta
 
-| Nombre | Hex | Token CSS | Tailwind class | Uso |
-|---|---|---|---|---|
-| Jefe Green | `#113933` | `--jefe-green` / `--primary` | `bg-jefe-green` / `bg-primary` / `text-jefe-green` | Logo, CTAs primarios, headings de acento, eyebrows |
-| Jefe Lime | `#AEE86F` | `--jefe-lime` / `--accent` | `bg-jefe-lime` / `bg-accent` | Highlights AI, glow, indicadores live |
-| White | `#FFFFFF` | `--background` | `bg-background` / `bg-white` | Fondo principal de toda la landing |
-| Near Black | `#1F1F1F` | `--foreground` / `--jefe-dark` | `text-foreground` / `bg-jefe-dark` | Body text, headings high-contrast, dark sections (footer, calculadora) |
-| Soft Grays | `#FAFAFA` → `#18181B` | `--gray-50` … `--gray-900` | `bg-gray-100` / `text-gray-400` / `border-gray-200` | Backgrounds de sección secundaria, borders, body text desaturado |
-| Border default | `#E5E5E5` | `--border` | `border-border` | Bordes de cards, dividers |
-| Muted | `#F4F4F5` | `--muted` | `bg-muted` | Backgrounds pasivos (chips, secondary) |
-| Destructive | `#DC2626` | `--destructive` | `text-destructive` | Estados negativos, alertas (calculadora "perdiste") |
+| Nombre         | Hex                   | Token CSS                      | Tailwind class                                      | Uso                                                                    |
+| -------------- | --------------------- | ------------------------------ | --------------------------------------------------- | ---------------------------------------------------------------------- |
+| Jefe Green     | `#113933`             | `--jefe-green` / `--primary`   | `bg-jefe-green` / `bg-primary` / `text-jefe-green`  | Logo, CTAs primarios, headings de acento, eyebrows                     |
+| Jefe Lime      | `#AEE86F`             | `--jefe-lime` / `--accent`     | `bg-jefe-lime` / `bg-accent`                        | Highlights AI, glow, indicadores live                                  |
+| White          | `#FFFFFF`             | `--background`                 | `bg-background` / `bg-white`                        | Fondo principal de toda la landing                                     |
+| Near Black     | `#1F1F1F`             | `--foreground` / `--jefe-dark` | `text-foreground` / `bg-jefe-dark`                  | Body text, headings high-contrast, dark sections (footer, calculadora) |
+| Soft Grays     | `#FAFAFA` → `#18181B` | `--gray-50` … `--gray-900`     | `bg-gray-100` / `text-gray-400` / `border-gray-200` | Backgrounds de sección secundaria, borders, body text desaturado       |
+| Border default | `#E5E5E5`             | `--border`                     | `border-border`                                     | Bordes de cards, dividers                                              |
+| Muted          | `#F4F4F5`             | `--muted`                      | `bg-muted`                                          | Backgrounds pasivos (chips, secondary)                                 |
+| Destructive    | `#DC2626`             | `--destructive`                | `text-destructive`                                  | Estados negativos, alertas (calculadora "perdiste")                    |
 
 **Tokens NO usados** (eliminados del sistema previo): `--terracotta`, `--terracotta-soft`, `--warm-50` … `--warm-900`. No reintroducir.
 
 ## 3. Tipografía
 
-| Rol | Familia | Variable CSS | Tailwind class | Notas |
-|---|---|---|---|---|
-| Display | **Outfit** (Google Fonts) | `--font-display` | `font-display` | Bold (700), `letter-spacing: -0.02em`, `font-style: normal`. Para todos los headings. |
-| Body | **Inter Tight** (Google Fonts) | `--font-sans` | (default — sin clase) | Weights 400/500/600/700. Body, labels, párrafos. |
-| Mono | **Geist Mono** | `--font-mono` | `font-mono` | Code blocks, métricas tabulares, pseudo-URLs en mockups. |
+| Rol     | Familia                        | Variable CSS     | Tailwind class        | Notas                                                                                 |
+| ------- | ------------------------------ | ---------------- | --------------------- | ------------------------------------------------------------------------------------- |
+| Display | **Outfit** (Google Fonts)      | `--font-display` | `font-display`        | Bold (700), `letter-spacing: -0.02em`, `font-style: normal`. Para todos los headings. |
+| Body    | **Inter Tight** (Google Fonts) | `--font-sans`    | (default — sin clase) | Weights 400/500/600/700. Body, labels, párrafos.                                      |
+| Mono    | **Geist Mono**                 | `--font-mono`    | `font-mono`           | Code blocks, métricas tabulares, pseudo-URLs en mockups.                              |
 
 **Setup**: ver `src/app/layout.tsx`. Las tres se cargan con `next/font/google`.
 
 ### Reglas tipográficas duras
 
-| Regla | Razón |
-|---|---|
-| ❌ Nunca `uppercase` | Design doc lo prohíbe explícitamente. |
-| ❌ Nunca `letter-spacing > 1px` | Design doc. Para headings grandes usar `tracking-[-0.02em]` o `tracking-[-0.03em]` (negativo, tight). |
-| ❌ Nunca `italic` en headlines | Design doc. La excepción documentada está abajo. |
-| ✅ Variar `font-weight` para jerarquía | Bold para headlines, medium para labels, regular para body. |
-| ✅ `text-balance` en headlines | Mejor wrapping en breakpoints grandes. |
+| Regla                                  | Razón                                                                                                 |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| ❌ Nunca `uppercase`                   | Design doc lo prohíbe explícitamente.                                                                 |
+| ❌ Nunca `letter-spacing > 1px`        | Design doc. Para headings grandes usar `tracking-[-0.02em]` o `tracking-[-0.03em]` (negativo, tight). |
+| ❌ Nunca `italic` en headlines         | Design doc. La excepción documentada está abajo.                                                      |
+| ✅ Variar `font-weight` para jerarquía | Bold para headlines, medium para labels, regular para body.                                           |
+| ✅ `text-balance` en headlines         | Mejor wrapping en breakpoints grandes.                                                                |
 
 ## 4. Componentes y patrones
 
@@ -105,4 +105,4 @@ Cualquier cambio de paleta o tipografía:
 3. Actualizar imports/utilities en `src/app/layout.tsx` si cambia una familia tipográfica.
 4. Buscar usos en `src/` con `grep` antes de eliminar tokens.
 
-No introducir componentes nuevos sin chequear los existentes (`SplitSection`, `WhatsAppChatMock`, los caso-uso-*, `MetricClaims`).
+No introducir componentes nuevos sin chequear los existentes (`SplitSection`, `WhatsAppChatMock`, los caso-uso-\*, `MetricClaims`).

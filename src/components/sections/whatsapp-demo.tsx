@@ -3,141 +3,17 @@
 import { motion, AnimatePresence } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Send, ChevronLeft, Video, Phone } from "lucide-react";
-
-type TextMsg = { id: number; from: "user" | "bot"; type: "text"; text: string };
-type LinkMsg = {
-  id: number;
-  from: "bot";
-  type: "link";
-  url: string;
-  title: string;
-  description: string;
-};
-type OrderMsg = {
-  id: number;
-  from: "user" | "bot";
-  type: "order";
-  items: { name: string; qty: number; price: string; mods?: string[] }[];
-  total: string;
-  address?: string;
-  eta?: string;
-};
-type Message = TextMsg | LinkMsg | OrderMsg;
-
-type Step =
-  | { action: "user-message"; text: string; message: Message }
-  | { action: "bot-typing"; duration: number }
-  | { action: "bot-message"; message: Message }
-  | { action: "pause"; duration: number };
+import type { WhatsappDemoContent } from "@/i18n/types";
+import type { Message, TextMsg, LinkMsg, OrderMsg, Step } from "@/types";
 
 const CHAR_DELAY = 55;
 const POST_TYPE_PAUSE = 500;
 const POST_SEND_PAUSE = 800;
 const POST_BOT_MSG_PAUSE = 1000;
 
-const STEPS: Step[] = [
-  {
-    action: "user-message",
-    text: "Hola, buen dia!",
-    message: { id: 1, from: "user", type: "text", text: "Hola, buen dia!" },
-  },
-  { action: "bot-typing", duration: 1400 },
-  {
-    action: "bot-message",
-    message: {
-      id: 2,
-      from: "bot",
-      type: "text",
-      text: "Hola Juan, buen dia!",
-    },
-  },
-  { action: "pause", duration: 600 },
-  {
-    action: "user-message",
-    text: "Quiero hacer un pedido",
-    message: {
-      id: 3,
-      from: "user",
-      type: "text",
-      text: "Quiero hacer un pedido",
-    },
-  },
-  { action: "bot-typing", duration: 1600 },
-  {
-    action: "bot-message",
-    message: {
-      id: 4,
-      from: "bot",
-      type: "text",
-      text: "Dale perfecto! Te paso el menú así elegís tranqui",
-    },
-  },
-  { action: "pause", duration: 800 },
-  { action: "bot-typing", duration: 1200 },
-  {
-    action: "bot-message",
-    message: {
-      id: 5,
-      from: "bot",
-      type: "link",
-      url: "app.chejefe.com",
-      title: "El Patrón Burgers · Menú",
-      description: "Armá tu pedido online",
-    },
-  },
-  { action: "pause", duration: 4500 },
-  {
-    action: "bot-message",
-    message: {
-      id: 6,
-      from: "user",
-      type: "order",
-      items: [
-        {
-          name: "Cheddar Smash",
-          qty: 1,
-          price: "$6.900",
-          mods: ["Extra cheddar", "Sin lechuga"],
-        },
-        { name: "Papas Rústicas", qty: 1, price: "$3.200" },
-        { name: "Coca-Cola 500ml", qty: 1, price: "$1.400" },
-        { name: "Sprite 500ml", qty: 1, price: "$1.400" },
-      ],
-      total: "$12.900",
-      address: "Sarmiento 1234",
-      eta: "~30 min",
-    },
-  },
-  { action: "pause", duration: 1200 },
-  { action: "bot-typing", duration: 2200 },
-  {
-    action: "bot-message",
-    message: {
-      id: 7,
-      from: "bot",
-      type: "text",
-      text: "Dale, un cheddar con extra cheddar y sin lechuga, unas papas, una coca y una sprite. Te lo mando a Sarmiento 1234, queda en $12.900. Todo bien?",
-    },
-  },
-  { action: "pause", duration: 800 },
-  {
-    action: "user-message",
-    text: "Sí dale",
-    message: { id: 8, from: "user", type: "text", text: "Sí dale" },
-  },
-  { action: "bot-typing", duration: 1400 },
-  {
-    action: "bot-message",
-    message: {
-      id: 9,
-      from: "bot",
-      type: "text",
-      text: "Espectacular! En 30 min lo tenés",
-    },
-  },
-];
+type Props = { content: WhatsappDemoContent; steps: readonly Step[] };
 
-export function WhatsAppDemo() {
+export function WhatsAppDemo({ content, steps }: Props) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const chatBodyRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -145,6 +21,7 @@ export function WhatsAppDemo() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputText, setInputText] = useState("");
   const [showTyping, setShowTyping] = useState(false);
+  const animationDoneRef = useRef(false);
 
   useEffect(() => {
     const el = wrapperRef.current;
@@ -163,6 +40,7 @@ export function WhatsAppDemo() {
   }, []);
 
   useEffect(() => {
+    if (animationDoneRef.current) return;
     const el = chatBodyRef.current;
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
   }, [messages.length, showTyping]);
@@ -177,7 +55,7 @@ export function WhatsAppDemo() {
       });
 
     async function run() {
-      for (const step of STEPS) {
+      for (const step of steps) {
         if (cancelled) return;
 
         switch (step.action) {
@@ -212,6 +90,7 @@ export function WhatsAppDemo() {
           }
         }
       }
+      animationDoneRef.current = true;
     }
 
     run();
@@ -238,10 +117,11 @@ export function WhatsAppDemo() {
           style={{ height: 640 }}
         >
           <StatusBar />
-          <WAHeader />
+          <WAHeader content={content} />
 
           <div
             ref={chatBodyRef}
+            data-lenis-prevent
             className="flex-1 overflow-y-auto overflow-x-hidden px-2.5 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             style={{
               backgroundColor: "#0B141A",
@@ -252,7 +132,7 @@ export function WhatsAppDemo() {
             <div className="flex flex-col gap-1.5">
               <AnimatePresence initial={false}>
                 {messages.map((m) => (
-                  <ChatMessage key={m.id} message={m} />
+                  <ChatMessage key={m.id} message={m} content={content} />
                 ))}
               </AnimatePresence>
 
@@ -276,7 +156,7 @@ export function WhatsAppDemo() {
             </div>
           </div>
 
-          <InputBar text={inputText} />
+          <InputBar text={inputText} placeholder={content.inputPlaceholder} />
         </div>
 
         {/* Home indicator */}
@@ -301,7 +181,7 @@ function StatusBar() {
   );
 }
 
-function WAHeader() {
+function WAHeader({ content }: { content: WhatsappDemoContent }) {
   return (
     <div className="flex items-center gap-2 bg-[#202C33] px-2 py-2.5">
       <ChevronLeft size={18} className="flex-shrink-0 text-white/70" />
@@ -312,13 +192,13 @@ function WAHeader() {
       </div>
       <div className="min-w-0 flex-1">
         <p className="truncate text-[12.5px] font-semibold leading-tight text-white">
-          El Patrón Burgers
+          {content.restaurantName}
         </p>
         <div className="flex items-center gap-1 text-[10px] text-emerald-400">
           <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400">
             <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-60" />
           </span>
-          en línea
+          {content.statusText}
         </div>
       </div>
       <div className="flex items-center gap-3">
@@ -334,7 +214,7 @@ function WAHeader() {
   );
 }
 
-function ChatMessage({ message }: { message: Message }) {
+function ChatMessage({ message, content }: { message: Message; content: WhatsappDemoContent }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 8, scale: 0.95 }}
@@ -344,7 +224,7 @@ function ChatMessage({ message }: { message: Message }) {
     >
       {message.type === "text" && <TextBubble message={message} />}
       {message.type === "link" && <LinkPreview message={message} />}
-      {message.type === "order" && <OrderCard message={message} />}
+      {message.type === "order" && <OrderCard message={message} content={content} />}
     </motion.div>
   );
 }
@@ -362,7 +242,9 @@ function TextBubble({ message }: { message: TextMsg }) {
         }`}
       >
         <span>{message.text}</span>
-        <span className={`pointer-events-none inline-block h-px align-bottom ${isUser ? "w-[52px]" : "w-[34px]"}`} />
+        <span
+          className={`pointer-events-none inline-block h-px align-bottom ${isUser ? "w-[52px]" : "w-[34px]"}`}
+        />
         <span className="absolute bottom-[3px] right-[5px] flex items-center gap-[3px] text-[10px] leading-none text-white/50">
           <span>{formatTime()}</span>
           {isUser && <DoubleTick />}
@@ -378,12 +260,8 @@ function LinkPreview({ message }: { message: LinkMsg }) {
       <BubbleTail side="left" color="#202C33" />
       <div className="overflow-hidden rounded-lg rounded-tl-none bg-[#202C33]">
         <div className="border-l-[3px] border-jefe-green bg-[#1a2e35] p-2.5">
-          <p className="text-[11.5px] font-semibold text-white/90">
-            {message.title}
-          </p>
-          <p className="mt-0.5 text-[10.5px] text-white/50">
-            {message.description}
-          </p>
+          <p className="text-[11.5px] font-semibold text-white/90">{message.title}</p>
+          <p className="mt-0.5 text-[10.5px] text-white/50">{message.description}</p>
           <p className="mt-1 text-[10px] text-[#53BDEB]">{message.url}</p>
         </div>
         <div className="flex justify-end px-2 py-1">
@@ -394,22 +272,18 @@ function LinkPreview({ message }: { message: LinkMsg }) {
   );
 }
 
-function OrderCard({ message }: { message: OrderMsg }) {
+function OrderCard({ message, content }: { message: OrderMsg; content: WhatsappDemoContent }) {
   const isUser = message.from === "user";
   return (
     <div className="relative w-[85%]">
       <BubbleTail side={isUser ? "right" : "left"} color={isUser ? "#005C4B" : "#202C33"} />
       <div
         className={`overflow-hidden rounded-lg ${
-          isUser
-            ? "rounded-tr-none bg-[#005C4B]"
-            : "rounded-tl-none bg-[#202C33]"
+          isUser ? "rounded-tr-none bg-[#005C4B]" : "rounded-tl-none bg-[#202C33]"
         }`}
       >
         <div className="p-2.5">
-          <p className="mb-2 text-[11.5px] font-semibold text-white/90">
-            CONFIRMACIÓN DE PEDIDO
-          </p>
+          <p className="mb-2 text-[11.5px] font-semibold text-white/90">{content.orderCardTitle}</p>
           <div className="space-y-1.5">
             {message.items.map((item) => (
               <div key={item.name}>
@@ -439,19 +313,17 @@ function OrderCard({ message }: { message: OrderMsg }) {
           </div>
           <div className="mt-2 border-t border-white/15 pt-2">
             <div className="flex items-center justify-between text-[11.5px] font-semibold">
-              <span className="text-white/90">Total</span>
-              <span className={isUser ? "text-white" : "text-jefe-lime"}>
-                {message.total}
-              </span>
+              <span className="text-white/90">{content.totalLabel}</span>
+              <span className={isUser ? "text-white" : "text-jefe-lime"}>{message.total}</span>
             </div>
             {message.address && (
               <p className="mt-1 text-[10.5px] text-white/50">
-                Envío a {message.address}
+                {content.shippingPrefix} {message.address}
               </p>
             )}
             {message.eta && (
               <p className="text-[10.5px] text-white/50">
-                Sale en {message.eta}
+                {content.etaPrefix} {message.eta}
               </p>
             )}
           </div>
@@ -499,14 +371,12 @@ function BubbleTail({ side, color }: { side: "left" | "right"; color: string }) 
   );
 }
 
-function InputBar({ text }: { text: string }) {
+function InputBar({ text, placeholder }: { text: string; placeholder: string }) {
   return (
     <div className="flex items-center gap-1.5 bg-[#202C33] px-2.5 py-2">
       <div className="relative flex min-h-[32px] flex-1 items-center overflow-hidden rounded-full bg-[#2A3942] px-3 py-1.5">
-        <span
-          className={`text-[11.5px] ${text ? "text-white/90" : "text-white/35"}`}
-        >
-          {text || "Escribí un mensaje"}
+        <span className={`text-[11.5px] ${text ? "text-white/90" : "text-white/35"}`}>
+          {text || placeholder}
         </span>
         {text && (
           <motion.span

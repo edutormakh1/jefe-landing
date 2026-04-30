@@ -29,12 +29,12 @@ pnpm start
 
 ## Scripts
 
-| comando | descripción |
-|---|---|
-| `pnpm dev` | Dev server (Turbopack) |
-| `pnpm build` | Build producción |
+| comando      | descripción               |
+| ------------ | ------------------------- |
+| `pnpm dev`   | Dev server (Turbopack)    |
+| `pnpm build` | Build producción          |
 | `pnpm start` | Servidor producción local |
-| `pnpm lint` | ESLint |
+| `pnpm lint`  | ESLint                    |
 
 ## Deploy
 

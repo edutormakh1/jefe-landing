@@ -16,14 +16,17 @@
 ## Problema (3 mensajes core a preservar)
 
 ### 1. "Las apps se quedan con el 30%"
+
 - Pérdida directa: el restaurante paga comida + packaging + delivery; las apps se llevan el margen.
-- Frase ancla: *"Vendés por $10.000 y te quedan $7.000."*
+- Frase ancla: _"Vendés por $10.000 y te quedan $7.000."_
 
 ### 2. "Tu cliente pide de nuevo, pero a otro"
+
 - Las apps muestran competencia primero. Sin pagar publicidad, el cliente recurrente se va.
-- Punto crítico: *"ni siquiera tenés su teléfono."* (data ownership)
+- Punto crítico: _"ni siquiera tenés su teléfono."_ (data ownership)
 
 ### 3. "Vender por tu cuenta es difícil y caro"
+
 - Vender por WhatsApp manual implica empleado dedicado, errores, sin integración ERP.
 - **Insight**: la alternativa al monopolio de las apps es operativamente costosa — Jefe resuelve eso.
 
@@ -67,13 +70,14 @@ Bento grid con 4 cards:
 - **Maxirest** — ERP argentino
 - **Fudo** — POS/ERP food service argentino
 
-Mensaje: *"Se conecta con las herramientas que ya usás. Integraciones nativas a tu ERP, POS y Mercado Pago. Conciliado y sincronizado a tu catálogo, sin doble carga."*
+Mensaje: _"Se conecta con las herramientas que ya usás. Integraciones nativas a tu ERP, POS y Mercado Pago. Conciliado y sincronizado a tu catálogo, sin doble carga."_
 
 ## Testimonios (placeholders con métricas claras a preservar la estructura)
 
 Cada testimonio tiene: comercio, rol, quote, métrica destacada.
 
 Ejemplos en bilbao (placeholders):
+
 1. La Parrilla de Juan (dueño) — métrica: "+40% pedidos por canal propio"
 2. Sushi Tokio (gerente operaciones) — métrica: "0 errores en pedidos"
 3. Café Central (fundadora) — métrica: "+25% facturación mensual"
@@ -90,12 +94,12 @@ Ejemplos en bilbao (placeholders):
 
 ## Paleta de marca bilbao
 
-| Token | Hex | Uso |
-|---|---|---|
-| `jefe-green` | `#113933` | Verde oscuro, color principal |
-| `jefe-lime` | `#AEE86F` | Verde lima, acento pop |
-| `jefe-dark` | `#1F1F1F` | Texto base |
-| `jefe-gray-50` → `500` | `#FAFAFA` → `#737373` | Grises neutros |
+| Token                  | Hex                   | Uso                           |
+| ---------------------- | --------------------- | ----------------------------- |
+| `jefe-green`           | `#113933`             | Verde oscuro, color principal |
+| `jefe-lime`            | `#AEE86F`             | Verde lima, acento pop        |
+| `jefe-dark`            | `#1F1F1F`             | Texto base                    |
+| `jefe-gray-50` → `500` | `#FAFAFA` → `#737373` | Grises neutros                |
 
 > **Decisión nueva landing**: mantener `jefe-green` y `jefe-lime` como **acentos institucionales secundarios**. Sumar paleta cálida (off-white + terracota) como base principal. Ver `POSITIONING.md`.
 

@@ -1,11 +1,17 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { createContext, useContext, useEffect, useRef, type MutableRefObject } from "react";
 import Lenis from "lenis";
+import { FRICTION_SECTION_IDS } from "@/lib/constants";
 
-const FRICTION_SECTIONS = ["hero", "producto", "calculadora", "waitlist"];
 const SLOW_MULTIPLIER = 0.3;
 const FAST_MULTIPLIER = 0.8;
+
+const LenisContext = createContext<MutableRefObject<Lenis | null> | null>(null);
+
+export function useLenisRef() {
+  return useContext(LenisContext);
+}
 
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
@@ -13,7 +19,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const targetMultiplier = useRef(FAST_MULTIPLIER);
 
   useEffect(() => {
-    const lenis = new Lenis({
+    const instance = new Lenis({
       lerp: 0.06,
       duration: 1.8,
       smoothWheel: true,
@@ -21,11 +27,11 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       wheelMultiplier: FAST_MULTIPLIER,
     });
 
-    lenisRef.current = lenis;
+    lenisRef.current = instance;
 
     const observers: IntersectionObserver[] = [];
 
-    FRICTION_SECTIONS.forEach((id) => {
+    FRICTION_SECTION_IDS.forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
 
@@ -43,7 +49,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
 
     const allSections = document.querySelectorAll("section[id]");
     allSections.forEach((el) => {
-      if (FRICTION_SECTIONS.includes(el.id)) return;
+      if (FRICTION_SECTION_IDS.includes(el.id)) return;
 
       const observer = new IntersectionObserver(
         ([entry]) => {
@@ -60,18 +66,19 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     function raf(time: number) {
       const diff = targetMultiplier.current - currentMultiplier.current;
       currentMultiplier.current += diff * 0.05;
-      lenis.options.wheelMultiplier = currentMultiplier.current;
-      lenis.options.touchMultiplier = currentMultiplier.current * 2;
-      lenis.raf(time);
+      instance.options.wheelMultiplier = currentMultiplier.current;
+      instance.options.touchMultiplier = currentMultiplier.current * 2;
+      instance.raf(time);
       requestAnimationFrame(raf);
     }
     requestAnimationFrame(raf);
 
     return () => {
       observers.forEach((o) => o.disconnect());
-      lenis.destroy();
+      instance.destroy();
+      lenisRef.current = null;
     };
   }, []);
 
-  return <>{children}</>;
+  return <LenisContext.Provider value={lenisRef}>{children}</LenisContext.Provider>;
 }
